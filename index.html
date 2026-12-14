@@ -148,12 +148,12 @@ nav button:hover,.chip:hover{background:rgba(255,255,255,.12)}
 </header>
 
 <style>
-.hero{background:var(--teal);color:#fff;position:relative;overflow:hidden}
+.hero{background:var(--teal);color:#fff;position:relative;overflow:hidden;overflow:clip visible;z-index:3}
 .hero .picado{position:absolute;top:0;left:0;right:0}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;align-items:center;padding-top:96px;padding-bottom:40px}
 .ttl{grid-column:1/-1;text-align:center;order:-2}.hero h1{font-size:clamp(30px,7.6vw,104px);margin:.1em 0 0}.hero .hola{margin:0;font-size:clamp(30px,5.6vw,66px);font-weight:400}.hola .fl span{animation-duration:1.8s}
 .cal{position:relative;display:inline-block;margin:0 0 20px}.cal>button{min-height:44px;border-radius:999px;border:2px solid #fff;background:rgba(0,0,0,.18);color:#fff;font-weight:900;padding:8px 18px}.cal>button:hover{background:rgba(0,0,0,.3)}
-.calm{position:absolute;left:0;top:calc(100% + 6px);background:#fff;color:var(--plum);border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.25);padding:8px;display:grid;min-width:240px;z-index:5}.calm a{color:var(--plum);text-decoration:none;font-weight:700;padding:10px 12px;border-radius:10px}.calm a:hover{background:#fff1c2}
+.calm{position:absolute;left:0;top:calc(100% + 6px);background:#fff;color:var(--plum);border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.25);padding:8px;display:grid;min-width:280px;z-index:5}.calm a{color:var(--plum);text-decoration:none;font-weight:700;padding:10px 12px;border-radius:10px}.calm a:hover{background:#fff1c2}
 .lead{font-size:clamp(18px,2.2vw,21px);max-width:34em}
 .hola{font-weight:900;font-size:22px;margin:0 0 6px}
 .count{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 6px;align-items:center}
@@ -467,14 +467,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 {
 /* ===== Vorschau-Einstellungen (echte Einstellungen stehen in Code.gs) ===== */
 const FC=['#ffc72c','#f26b1d','#e4007c','#2ec4f1','#7ac143','#ffffff','#ff4f4f','#b388ff'];
-const DEMO={password:'fiesta',goals:{blanco:1,gold:1,cointreau:1,rum:1,sirup:1,whisky:1},date:'2026-12-19T17:00',place:''};
+const DEMO={password:'fiesta',goals:{blanco:1,gold:1,cointreau:1,rum:1,whisky:1},date:'2026-12-19T17:00',place:''};
 
 const BOTTLES=[
  {k:'blanco',name:'Tequila Blanco',shape:'tequila',label:'TEQUILA',sub:'BLANCO · 100% AGAVE',agave:1,liq:'#f4fbff',liq2:'#d5e9f2',lvl:66,cap:'#00857f',tint:'#dff3f1',d:'Klar und frisch. Die Basis für Margarita, Paloma und Shots.'},
  {k:'gold',name:'Tequila Gold',shape:'tequila',label:'TEQUILA',sub:'GOLD · REPOSADO',agave:1,liq:'#ffd36a',liq2:'#d98d12',lvl:66,cap:'#b8862b',tint:'#fff1c2',d:'Goldgelb und mild. Gehört in die Kluskarita.'},
  {k:'cointreau',name:'Cointreau',shape:'square',label:'COINTREAU',sub:'ORANGENLIKÖR',liq:'#ffd08a',liq2:'#e88a1f',lvl:74,cap:'#f26b1d',tint:'#ffe3cc',d:'Orangenlikör, der heimliche Star jeder Margarita.'},
  {k:'rum',name:'Weißer Rum',shape:'round',label:'RON',sub:'BLANCO · CARTA BLANCA',liq:'#fbf7ec',liq2:'#e3dccb',lvl:64,cap:'#2f9e44',tint:'#e3f3dc',d:'Für Daiquiri, Mojito und Cuba Libre.'},
- {k:'sirup',name:'Zuckersirup',shape:'round',label:'SIRUP',sub:'ZUCKERSIRUP · 1:1',liq:'#fffdf3',liq2:'#efe4bf',lvl:60,cap:'#e4007c',tint:'#fde3ee',d:'Zum Süßen von Mojito, Daiquiri, Whisky Sour und Kluskarita. Gibt’s in jedem Supermarkt.'},
  {k:'whisky',name:'Whisky',shape:'whisky',label:'WHISKY',sub:'OLD RESERVE',liq:'#d9822b',liq2:'#7a3b0c',lvl:72,cap:'#2b0b33',tint:'#f9dfc4',d:'Für alle, die es kräftiger mögen, pur oder als Whisky Sour.'}
 ];
 const CATS=[
@@ -483,7 +482,6 @@ const CATS=[
   {k:'margarita',name:'Margarita',ic:'cocktail',c:'#e8fbb0',c2:'#b5dd4a',d:'Tequila Blanco, Cointreau, Limette, Salzrand.'},
   {k:'daiquiri',name:'Strawberry Daiquiri',ic:'coupe',c:'#ff7f9e',c2:'#d81b48',d:'Weißer Rum, Erdbeeren, Limette, Crushed Ice.'},
   {k:'paloma',name:'Paloma',ic:'long',c:'#ffd3cb',c2:'#ff8f80',straw:'#e4007c',d:'Tequila Blanco, Grapefruit-Limo, Limette. Mexikos Lieblingsdrink.'},
-  {k:'sunrise',name:'Tequila Sunrise',ic:'long',c:'#ffd24a',c2:'#e5383b',d:'Tequila, Orangensaft und Grenadine.'},
   {k:'mojito',name:'Mojito',ic:'long',c:'#eefbe0',c2:'#b7e4a0',mint:1,d:'Weißer Rum, Minze, Limette, Rohrzucker, Soda.'},
   {k:'cubalibre',name:'Cuba Libre',ic:'long',c:'#7a4320',c2:'#2a1206',d:'Rum, Cola und viel Limette.'},
   {k:'whiskysour',name:'Whisky Sour',ic:'low',c:'#f5d27a',c2:'#d99a2b',foam:1,d:'Whisky, Zitrone, Zuckersirup.'}]},
@@ -500,11 +498,8 @@ const CATS=[
   {k:'nojito',name:'Nojito',ic:'long',c:'#f4fff0',c2:'#c9f0b5',mint:1,d:'Minze, Limette, Soda. Mojito ohne Rum.'},
   {k:'jamaica',name:'Agua de Jamaica',ic:'long',c:'#e0457f',c2:'#8a0f3f',d:'Hibiskus-Eistee wie in Mexiko.'},
   {k:'cola',name:'Cola',ic:'long',c:'#6b3a1c',c2:'#1f0d04',straw:'#d62839',d:'Mit Eis und Limette.'},
-  {k:'schorle',name:'Apfelschorle',ic:'long',c:'#fff1b8',c2:'#e7c25a',d:'Spritzig und erfrischend.'}]},
- {name:'Für Kinder',items:[
-  {k:'pinata',name:'Piñata-Punch',ic:'kids',c:'#ff6f91',d:'Erdbeer-Bananen-Smoothie mit Strohhalm.'},
-  {k:'kidsunrise',name:'Kinder-Sunrise',ic:'kids',c:'#ffa94d',d:'Orangensaft mit Grenadine, wie bei den Großen.'},
-  {k:'kaktus',name:'Kaktus-Limo',ic:'kids',c:'#8bd450',d:'Grüne Apfel-Limetten-Limo mit Eis.'}]}
+  {k:'schorle',name:'Apfelschorle',ic:'long',c:'#fff1b8',c2:'#e7c25a',d:'Spritzig und erfrischend.'},
+  {k:'pinata',name:'Piñata-Punch',ic:'kids',c:'#ff6f91',d:'Erdbeer-Bananen-Smoothie mit Strohhalm.'}]}
 ];
 const ALL=[].concat(...CATS.map(c=>c.items));
 
@@ -753,14 +748,14 @@ function calLinks(){
   const d0=new Date((S&&S.party&&S.party.date)||DEMO.date); if(isNaN(d0)) return;
   const d1=new Date(d0); d1.setHours(24,0,0,0);
   const place=(S&&S.party&&S.party.place)||'', url=location.protocol.startsWith('http')?location.origin+location.pathname:'https://bartholomiew.github.io/mexikluskana/';
-  const title='Fiesta Mexikluskana', body='Bring a Bottle! Flasche reservieren und Drinks bestellen: '+url;
+  const title='Fiesta Mexikluskana', body='Fiesta Mexikluskana\n'+url;
   const z=d=>d.toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
   const p=n=>String(n).padStart(2,'0'), loc=d=>`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}:00`;
   const e=encodeURIComponent;
   $('#cal-g').href=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${e(title)}&dates=${z(d0)}/${z(d1)}&details=${e(body)}&location=${e(place)}`;
   const ol=h=>`https://${h}/calendar/0/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&subject=${e(title)}&startdt=${e(loc(d0))}&enddt=${e(loc(d1))}&body=${e(body)}&location=${e(place)}`;
   $('#cal-o').href=ol('outlook.live.com'); $('#cal-m').href=ol('outlook.office.com');
-  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Mexikluskana//DE','BEGIN:VEVENT','UID:fiesta-mexikluskana-'+z(d0)+'@bartholomiew.github.io','DTSTAMP:'+z(new Date()),'DTSTART:'+z(d0),'DTEND:'+z(d1),'SUMMARY:'+title,'DESCRIPTION:'+body,'LOCATION:'+place,'URL:'+url,'BEGIN:VALARM','TRIGGER:-PT3H','ACTION:DISPLAY','DESCRIPTION:'+title,'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Mexikluskana//DE','BEGIN:VEVENT','UID:fiesta-mexikluskana-'+z(d0)+'@bartholomiew.github.io','DTSTAMP:'+z(new Date()),'DTSTART:'+z(d0),'DTEND:'+z(d1),'SUMMARY:'+title,'DESCRIPTION:'+body.replace(/\n/g,'\\n'),'LOCATION:'+place,'URL:'+url,'BEGIN:VALARM','TRIGGER:-PT3H','ACTION:DISPLAY','DESCRIPTION:'+title,'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
   $('#cal-i').href='data:text/calendar;charset=utf-8,'+e(ics);
 }
 $('#calbtn').addEventListener('click',()=>{const m=$('#calm'); m.hidden=!m.hidden; $('#calbtn').setAttribute('aria-expanded',String(!m.hidden));});
