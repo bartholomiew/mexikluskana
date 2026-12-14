@@ -9,7 +9,7 @@
 const CONFIG = {
   // SHA-256 des Gäste-Passworts (das Passwort selbst steht nicht im Code, weil das Repo öffentlich ist)
   PASSWORD_SHA256: '9c2ea50cb8f2a28f89c8f9fe0627aa2d851a5fca7cd569c03a250d63b156268e',
-  GOALS: { blanco: 1, gold: 1, cointreau: 1, rum: 1, whisky: 1 },  // Ziel pro Flasche
+  GOALS: { blanco: 1, gold: 1, cointreau: 1, rum: 1, whisky: 1, sirup: 1 },  // Ziel pro Flasche
   PARTY_DATE: '2026-12-19T17:00',       // Datum und Uhrzeit (JJJJ-MM-TTTHH:MM)
   PLACE: ''                             // z. B. 'Bei Familie Kluska, München'
 };
@@ -52,7 +52,6 @@ function api(req) {
   lock.waitLock(10000);
   try {
     if (req.action === 'claim') {
-      if (!CONFIG.GOALS[item]) throw new Error('BAD_ITEM');
       const sh = sheet_('Flaschen');
       const exists = rows_(sh).some(r => r[2] === item && same_(r[1], name));
       if (!exists) sh.appendRow([new Date(), name, item]);
@@ -79,8 +78,11 @@ function state_() {
   const b = rows_(sheet_('Flaschen'));
   const d = rows_(sheet_('Drinks'));
   const out = { bottles: {}, drinks: {}, party: { date: CONFIG.PARTY_DATE, place: CONFIG.PLACE } };
-  Object.keys(CONFIG.GOALS).forEach(k => {
-    out.bottles[k] = { goal: CONFIG.GOALS[k], names: b.filter(r => r[2] === k).map(r => String(r[1])) };
+  // Ziele aus CONFIG, dazu jede Flasche, die schon in der Tabelle steht (neue Flaschen brauchen kein neues Deployment)
+  const keys = Object.keys(CONFIG.GOALS);
+  b.forEach(r => { if (keys.indexOf(String(r[2])) < 0) keys.push(String(r[2])); });
+  keys.forEach(k => {
+    out.bottles[k] = { goal: CONFIG.GOALS[k] || 1, names: b.filter(r => r[2] === k).map(r => String(r[1])) };
   });
   d.forEach(r => {
     const k = String(r[2]);
