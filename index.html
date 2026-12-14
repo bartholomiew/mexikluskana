@@ -533,29 +533,30 @@ function hombre(v){
       <path d="M-30 -300 L-38 -450" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".85"/>
       <g fill="#e8f4ff" opacity=".9"><circle cx="24" cy="-330" r="5"/><circle cx="12" cy="-400" r="4"/><circle cx="30" cy="-430" r="3"/><circle cx="-10" cy="-360" r="3"/></g>`;
     const cuff=Array.from({length:6},(_,i)=>`<path d="M${-40+i*16} -236 l5 -6 l5 6 l-5 6Z" fill="${['#d62839','#2f9e44','#00857f'][i%3]}"/>`).join('');
-    const arm=`<g transform="translate(690 770)"><g><animateTransform attributeName="transform" type="rotate" values="14;40;14" dur=".32s" repeatCount="indefinite"/>
+    const arm=`<g transform="translate(690 770)"><g><animateTransform attributeName="transform" type="translate" values="0 0;30 -8;0 0;-22 6;0 0" dur=".34s" repeatCount="indefinite"/><g transform="rotate(12)">
       <path d="M-74 40 C-86 -60 -66 -170 -52 -250 L52 -250 C66 -170 86 -60 74 40Z" fill="#f7f0e3" stroke="#3a2216" stroke-width="7" stroke-linejoin="round"/>
       <path d="M-40 -40 Q-10 -60 20 -30 M-30 -120 Q0 -140 34 -110 M-48 0 Q-20 20 10 0" stroke="#d8ccb6" stroke-width="7" fill="none" stroke-linecap="round"/>
       <path d="M44 -230 C56 -160 66 -80 60 20" stroke="#e0d4bd" stroke-width="14" fill="none" stroke-linecap="round"/>
       <rect x="-54" y="-262" width="108" height="40" rx="10" fill="#fbf6ec" stroke="#3a2216" stroke-width="6"/>${cuff}
-      ${shaker}
+      <g transform="rotate(63 0 -290) translate(0 -290) scale(.72) translate(0 290)">${shaker}
+        <g stroke="#fff" stroke-width="9" stroke-linecap="round" fill="none"><path d="M-80 -560 q-20 30 0 60"><animate attributeName="opacity" values="1;0;1" dur=".34s" repeatCount="indefinite"/></path><path d="M80 -560 q20 30 0 60"><animate attributeName="opacity" values="0;1;0" dur=".34s" repeatCount="indefinite"/></path><path d="M-30 -640 q30 -20 60 0"><animate attributeName="opacity" values="1;0;1" dur=".34s" repeatCount="indefinite"/></path></g></g>
       <path d="M-50 -300 Q-56 -258 -30 -246 L34 -246 Q60 -256 54 -300 Q50 -326 20 -326 L-24 -326 Q-48 -326 -50 -300Z" fill="#eab48e" stroke="#3a2216" stroke-width="6" stroke-linejoin="round"/>
       <path d="M-24 -326 Q-34 -306 -20 -296 M0 -326 Q-8 -306 4 -296 M24 -324 Q18 -304 30 -296" stroke="#a8684a" stroke-width="4" fill="none" stroke-linecap="round"/>
       <path d="M-50 -300 Q-76 -296 -70 -270 Q-60 -256 -40 -268" fill="#eab48e" stroke="#3a2216" stroke-width="6" stroke-linejoin="round"/>
       <path d="M30 -270 Q40 -262 46 -276" stroke="#d6936e" stroke-width="5" fill="none" stroke-linecap="round"/>
-      </g></g>`;
+      </g></g></g>`;
     const flap=`<defs><pattern id="ser" width="60" height="60" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><rect width="60" height="60" fill="#d62839"/><rect y="6" width="60" height="9" fill="#f26b1d"/><rect y="17" width="60" height="6" fill="#ffc72c"/><rect y="26" width="60" height="12" fill="#2a9fb0"/><rect y="40" width="60" height="3" fill="#fff"/><rect y="46" width="60" height="6" fill="#7cc6d6"/></pattern></defs>
       <path d="M604 700 Q690 660 760 704 Q800 740 806 800 L640 800 Q600 760 604 700Z" fill="url(#ser)" stroke="#3a2216" stroke-width="7" stroke-linejoin="round"/>
       <path d="M612 712 Q690 680 752 716" stroke="#000" stroke-width="10" opacity=".12" fill="none"/>`;
     const bottle=(x,liq,cap)=>`<g transform="translate(${x} 790) scale(2.3)"><path d="M-17 0 V-44 Q-17 -52 -6 -58 V-82 H6 V-58 Q17 -52 17 -44 V0Z" fill="${liq}" stroke="#2b0b33" stroke-width="2.5"/><rect x="-7" y="-92" width="14" height="12" rx="2" fill="${cap}" stroke="#2b0b33" stroke-width="2"/><rect x="-13" y="-36" width="26" height="20" rx="2" fill="#fffaf0" stroke="#2b0b33" stroke-width="1.5"/><path d="M-12 -46 V-6" stroke="#fff" stroke-width="3" opacity=".6" stroke-linecap="round"/></g>`;
-    return `<svg viewBox="-70 60 1004 1110" aria-hidden="true"><g><animateTransform attributeName="transform" type="translate" values="0 0;0 -12;0 0" dur=".5s" repeatCount="indefinite"/>
+    return `<svg viewBox="-70 60 1070 1110" aria-hidden="true"><g><animateTransform attributeName="transform" type="translate" values="0 0;0 -12;0 0" dur=".5s" repeatCount="indefinite"/>
       ${headG(1)}<use href="#bb"/>${arm}${flap}</g>
-      <rect x="-70" y="800" width="1004" height="380" fill="#7a4a22" stroke="#2b0b33" stroke-width="8"/>
-      <path d="M-70 860 H934 M-70 1120 H934" stroke="#5c3415" stroke-width="6"/>
-      <path d="M-70 900 ${'l36 -30 l36 30 '.repeat(14)}" stroke="#ffc72c" stroke-width="12" fill="none"/>
-      <rect x="-82" y="780" width="1028" height="44" rx="10" fill="#a86f38" stroke="#2b0b33" stroke-width="8"/>
-      <text x="432" y="1060" text-anchor="middle" font-family="Sancreek,Bungee,serif" font-size="120" fill="#ffc72c" stroke="#2b0b33" stroke-width="6" paint-order="stroke">Cantina</text>
-      ${bottle(-6,'#f2b233','#7a4a22')}${bottle(880,'#e6f2fb','#00857f')}
+      <rect x="-70" y="800" width="1070" height="380" fill="#7a4a22" stroke="#2b0b33" stroke-width="8"/>
+      <path d="M-70 860 H1000 M-70 1120 H1000" stroke="#5c3415" stroke-width="6"/>
+      <path d="M-70 900 ${'l36 -30 l36 30 '.repeat(15)}" stroke="#ffc72c" stroke-width="12" fill="none"/>
+      <rect x="-82" y="780" width="1094" height="44" rx="10" fill="#a86f38" stroke="#2b0b33" stroke-width="8"/>
+      <text x="465" y="1060" text-anchor="middle" font-family="Sancreek,Bungee,serif" font-size="120" fill="#ffc72c" stroke="#2b0b33" stroke-width="6" paint-order="stroke">Cantina</text>
+      ${bottle(-6,'#f2b233','#7a4a22')}${bottle(945,'#e6f2fb','#00857f')}
       <use href="#lime" x="60" y="712" width="76" height="76"/><use href="#chili" x="768" y="720" width="70" height="70"/>
       </svg>`;
   }
