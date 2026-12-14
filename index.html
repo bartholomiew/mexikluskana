@@ -442,7 +442,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
     <div class="fig" id="fig-hola"></div>
     <form id="gform" novalidate>
       <h1 class="fancy" style="text-align:center"><span class="fl">¡Fiesta</span><br><span class="fl">Mexikluskana!</span></h1>
-      <label><span>Passwort</span><input id="pw" type="password" autocomplete="current-password" required></label>
+      <label><span>Passwort</span><input id="pw" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>
       <label><span>Dein (Familien)Name</span><input id="nm" type="text" maxlength="30" autocomplete="family-name" required></label>
       <p class="err" id="gerr" role="alert"></p>
       <button class="btn" id="gbtn">¡Vamos!</button>
@@ -795,7 +795,7 @@ async function refresh(){ if(busy||!me.pw||Object.keys(pending).length) return; 
 function showGate(){ $('#gate').classList.remove('back'); $('#gate').hidden=false; $('#pw').value=''; $('#nm').value=me.name||''; }
 function enter(){ $('#gate').hidden=true; render(); tick(); reveal(); burst(); showHint(); }
 $('#gform').addEventListener('submit',async e=>{
-  e.preventDefault(); const pw=$('#pw').value, name=norm($('#nm').value), err=$('#gerr'), f=$('#gform');
+  e.preventDefault(); const pw=$('#pw').value.trim().toLowerCase(), name=norm($('#nm').value), err=$('#gerr'), f=$('#gform');
   const nope=m=>{err.textContent=m; f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake');};
   if(!name) return nope('Bitte gib deinen Namen ein.');
   $('#gbtn').disabled=true; err.textContent='';
@@ -875,24 +875,55 @@ function tone(c,dst,type,m,t,dur,vol,o={}){
   n.connect(g); g.connect(dst); os.start(t); os.stop(t+dur+.2);
 }
 async function renderLoop(){
-  const sr=22050,len=MEL.length*E,Ctx=window.OfflineAudioContext||window.webkitOfflineAudioContext;
-  const c=new Ctx(1,Math.ceil(sr*len),sr),out=c.createGain(),comp=c.createDynamicsCompressor(); out.gain.value=.6; out.connect(comp); comp.connect(c.destination);
-  const nb=c.createBuffer(1,Math.floor(sr*.05),sr),nd=nb.getChannelData(0); for(let i=0;i<nd.length;i++) nd[i]=(Math.random()*2-1)*(1-i/nd.length);
+  /* Arrangement: Requinto-Gitarre führt (Melodie in Terzen, Tremolo auf langen Tönen), Vihuela schlägt die Akkorde,
+     Guitarrón spielt den Bass, Trompeten nur leise im Hintergrund. Saiten per Karplus-Strong-Synthese. */
+  const sr=22050, L=Math.ceil(MEL.length*E*sr), N=L+sr*2, Ctx=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+  const c=new Ctx(1,N,sr), out=c.createGain(); out.gain.value=.6; out.connect(c.destination);
+  const nb=c.createBuffer(1,Math.floor(sr*.04),sr), nd=nb.getChannelData(0); for(let i=0;i<nd.length;i++) nd[i]=(Math.random()*2-1)*(1-i/nd.length);
   for(let i=0;i<MEL.length;i++){
-    const t=i*E,bar=Math.floor(i/4)%16,e=i%4,ch=CH[PROG[bar]];
-    if(e===0) tone(c,out,'triangle',ch[0]-24,t,E*1.6,.34,{rel:.1});
-    if(e===2) tone(c,out,'triangle',ch[2]-24,t,E*1.6,.28,{rel:.1});
-    if(e%2) ch.forEach((m,j)=>tone(c,out,'square',m,t+j*.012,E*.55,.035,{cut:2600,rel:.08}));
-    const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain(); s.buffer=nb; f.type='highpass'; f.frequency.value=6000; g.gain.value=e%2?.06:.1; s.connect(f); f.connect(g); g.connect(out); s.start(t);
-    const m=MEL[i];
-    if(m>0){let n=1; while(MEL[(i+n)%MEL.length]===-1&&n<4) n++; const dur=n*E*.92;
-      tone(c,out,'sawtooth',m,t,dur,.07,{cut:2400,vib:12,att:.03,det:-6}); tone(c,out,'sawtooth',m,t,dur,.05,{cut:2400,vib:14,att:.03,det:7});
-      tone(c,out,'sawtooth',third(m),t,dur,.045,{cut:2000,vib:12,att:.03});}
+    const t=i*E, bar=Math.floor(i/4), e=i%4, ch=CH[PROG[bar%16]];
+    const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain(); s.buffer=nb; f.type='highpass'; f.frequency.value=7000; g.gain.value=e%2?.035:.06; s.connect(f); f.connect(g); g.connect(out); s.start(t);
+    if(bar>=16&&e===0&&bar%2===0){ /* Trompeten im Hintergrund, nur im zweiten Teil */
+      tone(c,out,'sawtooth',ch[1]+12,t,E*3.6,.022,{cut:1700,vib:10,att:.12,rel:.2});
+      tone(c,out,'sawtooth',ch[2],t,E*3.6,.018,{cut:1500,vib:12,att:.12,rel:.2});
+    }
   }
-  const buf=await c.startRendering(); abuf=buf; const d=buf.getChannelData(0),N=d.length,ab=new ArrayBuffer(44+N*2),v=new DataView(ab);
-  const w=(o,s)=>{for(let i=0;i<s.length;i++) v.setUint8(o+i,s.charCodeAt(i))};
-  w(0,'RIFF');v.setUint32(4,36+N*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,N*2,true);
-  for(let i=0;i<N;i++) v.setInt16(44+i*2,Math.max(-1,Math.min(1,d[i]))*32767,true);
+  const d=(await c.startRendering()).getChannelData(0);
+  function pluck(t,m,dur,amp,br,dec){
+    const f=hz(m), P0=sr/f-.5, Pi=Math.max(2,Math.floor(P0)), fr=P0-Pi, C=(1-fr)/(1+fr);
+    const buf=new Float32Array(Pi); let lp=0;
+    for(let i=0;i<Pi;i++){ lp+= ((Math.random()*2-1)-lp)*br; buf[i]=lp; }
+    let idx=0,last=0,ax=0,ay=0; const st=Math.floor(t*sr), n=Math.floor(dur*sr), fade=Math.floor(sr*.04);
+    for(let k=0;k<n;k++){
+      const x=buf[idx], avg=dec*.5*(x+last); last=x;
+      const y=C*avg+ax-C*ay; ax=avg; ay=y; buf[idx]=y; idx=(idx+1)%Pi;
+      const p=st+k; if(p<N) d[p]+=x*amp*(k>n-fade?(n-k)/fade:1);
+    }
+  }
+  for(let i=0;i<MEL.length;i++){
+    const t=i*E, bar=Math.floor(i/4), e=i%4, ch=CH[PROG[bar%16]];
+    /* Guitarrón */
+    if(e===0) pluck(t,ch[0]-24,E*1.9,.7,.35,.998);
+    if(e===2) pluck(t,(ch[2])-24,E*1.9,.6,.35,.998);
+    /* Vihuela: kurzer, heller Schlag auf dem Nachschlag, leiser auf der Eins */
+    const voicing=[...ch,ch[0]+12];
+    if(e%2) voicing.forEach((m,j)=>pluck(t+j*.009,m,E*.75,.13,.85,.985));
+    else if(e===0) voicing.forEach((m,j)=>pluck(t+.02+j*.012,m,E*.5,.06,.7,.98));
+    /* Requinto: Melodie + Terz darunter */
+    const m=MEL[i];
+    if(m>0){
+      let n=1; while(MEL[(i+n)%MEL.length]===-1&&n<4) n++;
+      const h=third(m);
+      if(n>=2){ for(let k=0;k<n*2;k++){ const tt=t+k*E/2, a=.34*(1-k*.04); pluck(tt,m+12,E*.6,a,.65,.996); pluck(tt+.004,h+12,E*.6,a*.6,.65,.996); } }
+      else { pluck(t,m+12,E*1.4,.4,.65,.996); pluck(t+.006,h+12,E*1.4,.25,.65,.996); }
+    }
+  }
+  for(let k=L;k<N;k++) d[k-L]+=d[k];
+  let pk=0; for(let k=0;k<L;k++) pk=Math.max(pk,Math.abs(d[k])); const sc=.9/(pk||1);
+  const ab=new ArrayBuffer(44+L*2),v=new DataView(ab), w=(o,s)=>{for(let i=0;i<s.length;i++) v.setUint8(o+i,s.charCodeAt(i))};
+  w(0,'RIFF');v.setUint32(4,36+L*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,L*2,true);
+  const fl=new Float32Array(L); for(let k=0;k<L;k++){ const s=Math.tanh(d[k]*sc*1.1); fl[k]=s; v.setInt16(44+k*2,s*32767,true); }
+  try{ abuf=new AudioBuffer({length:L,numberOfChannels:1,sampleRate:sr}); abuf.copyToChannel(fl,0); }catch(e){ abuf=null; }
   return URL.createObjectURL(new Blob([ab],{type:'audio/wav'}));
 }
 const au=new Audio(); au.loop=true; au.volume=.8; let want=false, actx=null, abuf=null, asrc=null, pref=false;
@@ -904,7 +935,7 @@ function startCtx(){
   try{ const g=actx.createGain(); g.gain.value=.8; asrc=actx.createBufferSource(); asrc.buffer=abuf; asrc.loop=true; asrc.connect(g); g.connect(actx.destination); asrc.start(); }catch(e){ asrc=null }
   setBtn();
 }
-const setBtn=()=>{const on=isOn(); $('#music').classList.toggle('on',on); $('#music').setAttribute('aria-pressed',String(on)); $('#mlabel').textContent=on?'Musik aus':want&&!abuf?'Lädt…':'Musik';};
+const setBtn=()=>{const on=isOn(); $('#music').classList.toggle('on',on); $('#music').setAttribute('aria-pressed',String(on)); $('#mlabel').textContent=on?'Musik aus':want&&!au.src?'Lädt…':'Musik';};
 au.addEventListener('play',setBtn); au.addEventListener('pause',setBtn);
 function tryAu(){ const p=au.play(); if(p&&p.then) p.then(setBtn).catch(()=>startCtx()); }
 function playMusic(){ want=true; unlock(); if(au.src) tryAu(); setBtn(); }
