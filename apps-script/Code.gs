@@ -8,7 +8,7 @@
 const CONFIG = {
   PASSWORD: 'mexikluskana',             // Passwort für die Gäste
   GOALS: { blanco: 1, gold: 1, cointreau: 1, rum: 1, whisky: 1 },  // Ziel pro Flasche
-  PARTY_DATE: '2027-01-16T19:00',       // Datum und Uhrzeit (JJJJ-MM-TTTHH:MM)
+  PARTY_DATE: '2026-12-19T17:00',       // Datum und Uhrzeit (JJJJ-MM-TTTHH:MM)
   PLACE: ''                             // z. B. 'Bei Familie Kluska, München'
 };
 

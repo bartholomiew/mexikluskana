@@ -6,7 +6,7 @@
 <title>Fiesta Mexikluskana</title>
 <meta name="claude:search" content="Bunte Partyseite im mexikanischen Fiesta-Stil für eine Bring-a-Bottle-Party. Gäste melden sich mit Passwort an, reservieren Flaschen mit Zielanzeige (Tequila Blanco, Tequila Gold, Cointreau, Rum, Whisky) und bestellen aus einer Drinkkarte mit Cocktails, Shots, Bier, alkoholfreien und Kinderdrinks. Animierter Mariachi-Gastgeber mit Sombrero und Gitarre, tanzende Kakteen, trabender Esel, Papel picado und eingebaute Mariachi-Musik.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Sancreek&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--teal:#00857f;--sun:#ffc72c;--orange:#f26b1d;--terra:#b9471a;--green:#2f9e44;--red:#d62839;--pink:#e4007c;--plum:#2b0b33;--sand:#f3d29b;
 --bg:light-dark(#fff8ec,#1c0b20);--card:light-dark(#fff,#2b1330);--ink:light-dark(#2b0b33,#fbeefa);--muted:light-dark(#6b4f60,#d2bfd4);--line:light-dark(#efdcc2,#4a2a4e)}
@@ -25,7 +25,11 @@ button,input{font:inherit}button{cursor:pointer}
 @keyframes talk{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg) scale(1.04)}}
 .fig svg{display:block;width:100%;height:auto;overflow:visible}
 .rv{opacity:0;transform:translateY(40px) rotate(-1.5deg);transition:opacity .6s,transform .6s cubic-bezier(.3,1.4,.5,1)}.rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+.still *,.still *::before,.still *::after{animation:none!important;transition:none!important}.still .rv{opacity:1;transform:none}
+.fancy{font-family:Sancreek,Bungee,serif;font-weight:400;line-height:1.08;letter-spacing:.02em}
+.fancy .fl{white-space:nowrap}
+.fancy .fl span{display:inline-block;color:var(--c);text-shadow:-2px -2px 0 #2b0b33,2px -2px 0 #2b0b33,-2px 2px 0 #2b0b33,2px 2px 0 #2b0b33,0 3px 0 #2b0b33,5px 7px 0 #2b0b33;animation:wv 2.4s ease-in-out infinite;animation-delay:calc(var(--i)*.07s)}
+@keyframes wv{0%,55%,100%{transform:rotate(var(--r))}25%{transform:translateY(-.14em) rotate(calc(var(--r)*-1.5))}}
 </style>
 </head>
 <body>
@@ -112,7 +116,7 @@ clip-path:polygon(0 0,100% 0,100% 84%,87.5% 100%,75% 84%,62.5% 100%,50% 84%,37.5
 @keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
 header{position:sticky;top:0;z-index:20;background:var(--plum);color:#fff}
 header .wrap{display:flex;align-items:center;gap:10px;min-height:60px;flex-wrap:wrap}
-.logo{font-family:Bungee,sans-serif;font-size:20px;color:var(--sun);margin-right:auto;background:none;border:0;padding:0}
+.logo{font-size:21px;margin-right:auto;background:none;border:0;padding:4px 0}.logo .fl span{text-shadow:-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,1px 1px 0 #000,2px 3px 0 #000}
 nav{display:flex;gap:4px;flex-wrap:wrap}
 nav button,.chip{background:none;border:0;color:#fff;font-weight:700;padding:10px 12px;border-radius:999px;min-height:44px}
 nav button:hover,.chip:hover{background:rgba(255,255,255,.12)}
@@ -125,7 +129,7 @@ nav button:hover,.chip:hover{background:rgba(255,255,255,.12)}
 </style>
 <header>
   <div class="wrap">
-    <button class="logo" data-go="top">Mexikluskana</button>
+    <button class="logo fancy" data-go="top"><span class="fl">Fiesta</span> <span class="fl">Mexikluskana</span></button>
     <nav>
       <button data-go="bottles">Flaschen</button>
       <button data-go="drinks">Drinks</button>
@@ -139,9 +143,7 @@ nav button:hover,.chip:hover{background:rgba(255,255,255,.12)}
 .hero{background:var(--teal);color:#fff;position:relative;overflow:hidden}
 .hero .picado{position:absolute;top:0;left:0;right:0}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;align-items:center;padding-top:96px;padding-bottom:40px}
-.hero h1{font-size:clamp(32px,5.4vw,64px);color:var(--sun);text-shadow:4px 4px 0 var(--plum)}
-.wv span{display:inline-block;animation:wv 2.2s ease-in-out infinite;animation-delay:calc(var(--i)*.07s)}
-@keyframes wv{0%,55%,100%{transform:none}25%{transform:translateY(-10px) rotate(-4deg)}}
+.ttl{grid-column:1/-1;text-align:center;order:-2}.hero h1{font-size:clamp(30px,7.6vw,104px);margin:.1em 0 0}.hero .hola{margin:0}
 .lead{font-size:clamp(18px,2.2vw,21px);max-width:34em}
 .hola{font-weight:900;font-size:22px;margin:0 0 6px}
 .count{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 6px;align-items:center}
@@ -173,9 +175,8 @@ nav button:hover,.chip:hover{background:rgba(255,255,255,.12)}
   <div class="picado" aria-hidden="true"></div>
   <div class="pinata" aria-hidden="true"><svg viewBox="0 0 200 150"><use href="#burro"/></svg></div>
   <div class="wrap">
+    <div class="ttl"><p class="hola" id="hola"></p><h1 class="fancy"><span class="fl">¡Fiesta</span><br><span class="fl">Mexikluskana!</span></h1></div>
     <div>
-      <p class="hola" id="hola"></p>
-      <h1><span class="wv">Fiesta</span><br><span class="wv">Mexikluskana</span></h1>
       <p class="lead">Tequila, Musik und jede Menge Limetten. Reserviere die Flasche, die du mitbringst, und sag uns, was du trinken möchtest.</p>
       <div class="count" id="count"></div>
       <p class="when" id="when"></p>
@@ -395,7 +396,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 <footer>
   <div class="wrap">
     <span>Fiesta Mexikluskana · hecho con amor y tequila</span>
-    <button class="chip" id="rename">Name ändern</button>
+    <span><button class="chip" id="anim">Animationen aus</button><button class="chip" id="rename">Name ändern</button></span>
   </div>
 </footer>
 
@@ -404,7 +405,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 .gate .picado{position:absolute;top:0;left:0;right:0}
 .gin{display:grid;grid-template-columns:minmax(0,320px) minmax(0,420px);gap:20px;align-items:end}
 .gate form{background:var(--plum);border-radius:28px;padding:clamp(22px,4vw,34px);display:grid;gap:14px;box-shadow:0 14px 0 rgba(0,0,0,.25)}
-.gate h1{font-size:clamp(26px,6vw,34px);color:var(--sun);margin:0}
+.gate h1{font-size:clamp(30px,7vw,44px);margin:0 0 6px}
 .gate label{font-weight:700;display:grid;gap:6px}
 .gate input{min-height:50px;border-radius:14px;border:3px solid transparent;padding:10px 14px;font-size:17px;background:#fff;color:var(--plum)}
 .gate input:focus{border-color:var(--sun);outline:none}
@@ -424,7 +425,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   <div class="gin">
     <div class="fig" id="fig-hola"></div>
     <form id="gform" novalidate>
-      <h1>Fiesta<br>Mexikluskana</h1>
+      <h1 class="fancy" style="text-align:center"><span class="fl">¡Fiesta</span><br><span class="fl">Mexikluskana!</span></h1>
       <label><span>Passwort</span><input id="pw" type="password" autocomplete="current-password" required></label>
       <label><span>Dein (Familien)Name</span><input id="nm" type="text" maxlength="30" autocomplete="family-name" required></label>
       <p class="err" id="gerr" role="alert"></p>
@@ -440,7 +441,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 <script>
 {
 /* ===== Vorschau-Einstellungen (echte Einstellungen stehen in Code.gs) ===== */
-const DEMO={password:'fiesta',goals:{blanco:1,gold:1,cointreau:1,rum:1,whisky:1},date:'2027-01-16T19:00',place:''};
+const DEMO={password:'fiesta',goals:{blanco:1,gold:1,cointreau:1,rum:1,whisky:1},date:'2026-12-19T17:00',place:''};
 
 const BOTTLES=[
  {k:'blanco',name:'Tequila Blanco',label:'BLANCO',liq:'#e6f2fb',cap:'#00857f',tint:'#dff3f1',w:28,s:54,d:'Klar und frisch. Die Basis für Margarita, Paloma und Shots.'},
@@ -464,7 +465,8 @@ const CATS=[
  {name:'Bier',items:[
   {k:'helles',name:'Helles',ic:'mug',c:'#f7c948',d:'Frisch und süffig.'},
   {k:'weizen',name:'Weißbier',ic:'weizen',c:'#f2a93b',d:'Hefeweizen, naturtrüb.'},
-  {k:'dunkel',name:'Dunkles Weißbier',ic:'weizen',c:'#8a4b1c',d:'Dunkles Hefeweizen, malzig.'}]},
+  {k:'dunkel',name:'Dunkles Weißbier',ic:'weizen',c:'#8a4b1c',d:'Dunkles Hefeweizen, malzig.'},
+  {k:'alkfrei',name:'Alkoholfreies Bier',ic:'mug',c:'#f3e3a0',d:'Volles Bier, null Promille.'}]},
  {name:'Alkoholfrei',items:[
   {k:'virgin',name:'Virgin Kluskarita',ic:'cocktail',c:'#ffb347',d:'Mango, Limette, Agavensirup und Chili-Salz-Rand, ohne Tequila.'},
   {k:'nojito',name:'Nojito',ic:'long',c:'#c9f0b5',d:'Minze, Limette, Soda. Mojito ohne Rum.'},
@@ -676,7 +678,7 @@ $('#gform').addEventListener('submit',async e=>{
   e.preventDefault(); const pw=$('#pw').value, name=norm($('#nm').value), err=$('#gerr'), f=$('#gform');
   const nope=m=>{err.textContent=m; f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake');};
   if(!name) return nope('Bitte gib deinen Namen ein.');
-  playMusic(true); $('#gbtn').disabled=true; err.textContent='';
+  playMusic(); $('#gbtn').disabled=true; err.textContent='';
   try{
     S=await api({pw,name,action:'state'}); me={pw,name}; store.set('mx-me',me);
     $('#gate').hidden=true; render(); tick(); reveal(); setTimeout(()=>{burst();peek(`¡Hola, ${name}!`)},300);
@@ -703,11 +705,14 @@ $('#art').addEventListener('click',()=>{burst($('#art')); const s=$('#salud'); s
 /* ===== Papel picado, Wellen-Titel ===== */
 const COLS=['#ffc72c','#2f9e44','#f26b1d','#ffffff','#d62839','#8e44ad','#2ec4f1','#e4007c'];
 $$('.picado').forEach((p,j)=>{p.innerHTML=Array.from({length:36},(_,i)=>`<span class="flag" style="--c:${COLS[(i+j*3)%COLS.length]};animation-delay:${-(i%5)*.6}s"></span>`).join('');});
-$$('.wv').forEach(w=>{w.innerHTML=[...w.textContent].map((ch,i)=>`<span style="--i:${i}">${ch}</span>`).join('');});
+const FC=['#ffc72c','#f26b1d','#e4007c','#2ec4f1','#7ac143','#ffffff','#ff4f4f','#b388ff'];
+$$('.fancy .fl').forEach((w,j)=>{w.innerHTML=[...w.textContent].map((ch,i)=>`<span style="--i:${i+j*6};--c:${FC[(i+j*3)%FC.length]};--r:${((i*37)%7-3)}deg">${ch}</span>`).join('');});
 
 /* ===== Einblenden beim Scrollen ===== */
-const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-if(still) $$('animateTransform,animate').forEach(a=>a.remove());
+let still=!!store.get('mx-still');
+function applyStill(){document.documentElement.classList.toggle('still',still); $$('svg').forEach(v=>{try{still?v.pauseAnimations():v.unpauseAnimations()}catch(e){}}); $('#anim').textContent=still?'Animationen an':'Animationen aus';}
+$('#anim').addEventListener('click',()=>{still=!still; store.set('mx-still',still); applyStill();});
+applyStill();
 const rio=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');rio.unobserve(x.target);}}),{threshold:.12}):null;
 function reveal(){ $$('.card:not(.rvd),.cat:not(.rvd)').forEach((el,i)=>{el.classList.add('rv','rvd'); el.style.transitionDelay=(i%4)*80+'ms'; if(rio&&!still) rio.observe(el); else el.classList.add('in');}); }
 
@@ -759,19 +764,23 @@ async function renderLoop(){
       tone(c,out,'sawtooth',m,t,dur,.07,{cut:2400,vib:12,att:.03,det:-6}); tone(c,out,'sawtooth',m,t,dur,.05,{cut:2400,vib:14,att:.03,det:7});
       tone(c,out,'sawtooth',third(m),t,dur,.045,{cut:2000,vib:12,att:.03});}
   }
-  const buf=await c.startRendering(),d=buf.getChannelData(0),N=d.length,ab=new ArrayBuffer(44+N*2),v=new DataView(ab);
+  const buf=await c.startRendering(); abuf=buf; const d=buf.getChannelData(0),N=d.length,ab=new ArrayBuffer(44+N*2),v=new DataView(ab);
   const w=(o,s)=>{for(let i=0;i<s.length;i++) v.setUint8(o+i,s.charCodeAt(i))};
   w(0,'RIFF');v.setUint32(4,36+N*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,N*2,true);
   for(let i=0;i<N;i++) v.setInt16(44+i*2,Math.max(-1,Math.min(1,d[i]))*32767,true);
   return URL.createObjectURL(new Blob([ab],{type:'audio/wav'}));
 }
-const au=new Audio(); au.loop=true; au.volume=.8; let want=false;
-const setBtn=()=>{const on=!au.paused; $('#music').classList.toggle('on',on); $('#music').setAttribute('aria-pressed',String(on)); $('#mlabel').textContent=want&&au.paused?'Lädt…':on?'Musik aus':'Musik';};
+const au=new Audio(); au.loop=true; au.volume=.8; let want=false, actx=null, abuf=null, asrc=null;
+const isOn=()=>!au.paused||!!asrc;
+function unlock(){ try{ if(!actx) actx=new (window.AudioContext||window.webkitAudioContext)(); if(actx.state!=='running') actx.resume().catch(()=>{}); }catch(e){} }
+function startCtx(){ if(!actx||!abuf||asrc||!want) return; try{ if(actx.state!=='running') actx.resume().catch(()=>{}); const g=actx.createGain(); g.gain.value=.8; asrc=actx.createBufferSource(); asrc.buffer=abuf; asrc.loop=true; asrc.connect(g); g.connect(actx.destination); asrc.start(); }catch(e){ asrc=null } setBtn(); }
+const setBtn=()=>{const on=isOn(); $('#music').classList.toggle('on',on); $('#music').setAttribute('aria-pressed',String(on)); $('#mlabel').textContent=want&&!on?'Lädt…':on?'Musik aus':'Musik';};
 au.addEventListener('play',setBtn); au.addEventListener('pause',setBtn);
-function playMusic(quiet){ want=true; setBtn(); if(!au.src) return; const p=au.play(); if(p&&p.catch) p.catch(()=>{want=false; setBtn(); if(!quiet) toast('Musik wurde vom Browser blockiert. Tipp nochmal auf „Musik“.');}); }
-function stopMusic(){ want=false; au.pause(); setBtn(); }
-$('#music').addEventListener('click',()=>au.paused?playMusic(false):stopMusic());
-renderLoop().then(url=>{au.src=url; if(want) playMusic(true); setBtn();}).catch(()=>{$('#music').hidden=true;});
+function tryAu(){ const p=au.play(); if(p&&p.catch) p.catch(()=>startCtx()); }
+function playMusic(){ want=true; unlock(); if(au.src) tryAu(); setBtn(); }
+function stopMusic(){ want=false; au.pause(); if(asrc){try{asrc.stop()}catch(e){} asrc=null;} setBtn(); }
+$('#music').addEventListener('click',()=>isOn()?stopMusic():playMusic());
+renderLoop().then(url=>{au.src=url; if(want) tryAu(); setBtn();}).catch(()=>{$('#music').hidden=true;});
 
 /* ===== Start ===== */
 $('#demo').hidden=$('#gdemo').hidden=!!(LIVE||API_URL);
