@@ -14,3 +14,7 @@ Hasło gości nie jest zapisane w kodzie, tylko jego skrót SHA-256 (`PASSWORD_S
 4. Skopiuj URL aplikacji (kończy się na `/exec`) i wpisz go w `index.html` w linii `const API_URL='';`.
 
 Bez `API_URL` strona działa w trybie podglądu (dane tylko w przeglądarce, hasło: `fiesta`).
+
+## Muzyka
+
+`assets/fiesta.mp3` to własna kompozycja w stylu mariachi, złożona z próbek instrumentów z soundfontu FluidR3 GM (licencja MIT, pakiet npm `soundfont-for-samplers`).
