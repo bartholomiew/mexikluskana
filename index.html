@@ -416,6 +416,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 .gate{position:fixed;inset:0;z-index:50;background:var(--teal);color:#fff;display:grid;place-items:center;padding:86px 16px 24px;overflow:auto}
 .gate .picado{position:absolute;top:0;left:0;right:0}
 .gin{display:grid;grid-template-columns:minmax(0,320px) minmax(0,420px);gap:20px;align-items:end}
+.gate:not(.back) .wb,.gate.back form{display:none}
+.wb{background:var(--plum);border-radius:28px;padding:clamp(22px,4vw,34px);display:grid;gap:14px;box-shadow:0 14px 0 rgba(0,0,0,.25);text-align:center}
+.wbq{font-size:22px;font-weight:700;margin:0}.wbq b{color:var(--sun)}
+.wb .chip{justify-self:center;text-decoration:underline}
 .gate form{background:var(--plum);border-radius:28px;padding:clamp(22px,4vw,34px);display:grid;gap:14px;box-shadow:0 14px 0 rgba(0,0,0,.25)}
 .gate h1{font-size:clamp(30px,7vw,44px);margin:0 0 6px}
 .gate label{font-weight:700;display:grid;gap:6px}
@@ -444,8 +448,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
       <button class="btn" id="gbtn">¡Vamos!</button>
       <p class="demo" id="gdemo" hidden>Vorschau: Passwort ist fiesta</p>
     </form>
+    <div class="wb" id="wb">
+      <h1 class="fancy" style="text-align:center"><span class="fl">¡Fiesta</span><br><span class="fl">Mexikluskana!</span></h1>
+      <p class="wbq">¡Hola de nuevo! Bist du <b id="wbname"></b>?</p>
+      <p class="err" id="wberr" role="alert"></p>
+      <button class="btn" id="wbyes">Ja, das bin ich!</button>
+      <button class="chip" id="wbno">Nein, neu anmelden</button>
+    </div>
   </div>
 </div>
+<script>try{var m=JSON.parse(localStorage.getItem('mx-me'));if(m&&m.pw&&m.name&&Date.now()-(m.ts||0)<432e5)document.getElementById('gate').classList.add('back')}catch(e){}</script>
 <div class="peek" id="peek" aria-hidden="true"><div class="say" id="peeksay">¡Hola!</div><div class="fig" id="fig-peek"></div></div>
 <div class="toast" id="toast" role="status"></div>
 <canvas id="fx"></canvas>
@@ -525,7 +537,10 @@ function demoApi(r){
   for(const x of mem.d) (out.drinks[x.i]=out.drinks[x.i]||[]).push({n:x.n,q:x.q});
   return out;
 }
-function api(req){
+const SESSION=12*3600e3; /* nach 12 Stunden ohne Aktivität wird wieder nach dem Passwort gefragt */
+function touch(){ if(me.pw){ me.ts=Date.now(); store.set('mx-me',me); } }
+function api(req){ return api0(req).then(r=>{touch(); return r;}); }
+function api0(req){
   req=Object.assign({pw:me.pw,name:me.name},req);
   if(LIVE) return new Promise((ok,no)=>google.script.run.withSuccessHandler(ok).withFailureHandler(no).api(req));
   if(API_URL) return fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(req)}).then(r=>r.json()).then(j=>{if(j&&j.error) throw new Error(j.error); return j;});
@@ -777,19 +792,25 @@ function setQty(k,v,row){
 async function refresh(){ if(busy||!me.pw||Object.keys(pending).length) return; try{S=await api({action:'state'}); render();}catch(e){} }
 
 /* ===== Anmeldung ===== */
-function showGate(){ $('#gate').hidden=false; $('#pw').value=me.pw||''; $('#nm').value=me.name||''; }
+function showGate(){ $('#gate').classList.remove('back'); $('#gate').hidden=false; $('#pw').value=''; $('#nm').value=me.name||''; }
+function enter(){ $('#gate').hidden=true; render(); tick(); reveal(); burst(); showHint(); }
 $('#gform').addEventListener('submit',async e=>{
   e.preventDefault(); const pw=$('#pw').value, name=norm($('#nm').value), err=$('#gerr'), f=$('#gform');
   const nope=m=>{err.textContent=m; f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake');};
   if(!name) return nope('Bitte gib deinen Namen ein.');
   $('#gbtn').disabled=true; err.textContent='';
   try{
-    S=await api({pw,name,action:'state'}); me={pw,name}; store.set('mx-me',me);
-    $('#gate').hidden=true; render(); tick(); reveal(); burst(); showHint();
+    S=await api0({pw,name,action:'state'}); me={pw,name,ts:Date.now()}; store.set('mx-me',me);
+    enter();
   }catch(x){ stopMusic(); nope(String(x&&x.message||x).includes('BAD_PASSWORD')?'Falsches Passwort, amigo.':'Etwas ist schiefgelaufen, bitte nochmal versuchen.'); }
   finally{ $('#gbtn').disabled=false }
 });
 $('#rename').addEventListener('click',showGate);
+$('#wbyes').addEventListener('click',async()=>{ const b=$('#wbyes'); b.disabled=true; b.textContent='Einen Moment…'; $('#wberr').textContent='';
+  try{ S=await api({action:'state'}); enter(); }
+  catch(x){ me.pw=''; store.set('mx-me',me); showGate(); $('#gerr').textContent=String(x&&x.message||x).includes('BAD_PASSWORD')?'Das Passwort hat sich geändert. Bitte neu anmelden.':'Bitte neu anmelden.'; }
+  finally{ b.disabled=false; b.textContent='Ja, das bin ich!'; } });
+$('#wbno').addEventListener('click',()=>{ me={pw:'',name:''}; store.set('mx-me',me); showGate(); $('#nm').value=''; });
 $('#logout').addEventListener('click',()=>{ me={pw:'',name:''}; store.set('mx-me',me); for(const k in pending) delete pending[k]; render(); showGate(); scrollTo(0,0); });
 
 /* ===== Klicks ===== */
@@ -887,7 +908,12 @@ const setBtn=()=>{const on=isOn(); $('#music').classList.toggle('on',on); $('#mu
 au.addEventListener('play',setBtn); au.addEventListener('pause',setBtn);
 function tryAu(){ const p=au.play(); if(p&&p.then) p.then(setBtn).catch(()=>startCtx()); }
 function playMusic(){ want=true; unlock(); if(au.src) tryAu(); setBtn(); }
-function stopMusic(){ want=false; au.pause(); if(asrc){try{asrc.stop()}catch(e){} asrc=null;} setBtn(); }
+function stopMusic(){ want=false; resume=false; au.pause(); if(asrc){try{asrc.stop()}catch(e){} asrc=null;} setBtn(); }
+let away=false, resume=false;
+function goAway(){ if(away) return; away=true; if(isOn()){ resume=true; au.pause(); if(asrc&&actx) actx.suspend().catch(()=>{}); } }
+function comeBack(){ if(!away) return; away=false; if(resume&&want){ resume=false; if(asrc&&actx) actx.resume().catch(()=>{}); else { const p=au.play(); if(p&&p.catch) p.catch(()=>{}); } } setBtn(); }
+document.addEventListener('visibilitychange',()=>{ document.hidden?goAway():(document.hasFocus()&&comeBack()); });
+window.addEventListener('blur',goAway); window.addEventListener('focus',comeBack); window.addEventListener('pagehide',goAway);
 $('#music').addEventListener('click',()=>{ hideHint(); if(isOn()) stopMusic(); else playMusic(); });
 function hideHint(){ store.set('mx-hint','done'); $('#mhint').hidden=true; }
 $('#mhint').addEventListener('click',()=>{ hideHint(); playMusic(); });
@@ -903,7 +929,8 @@ document.addEventListener('visibilitychange',()=>{ if(!document.hidden) refresh(
 const seen=new Set();
 const io=new IntersectionObserver(es=>es.forEach(x=>{ if(x.isIntersecting&&!seen.has(x.target.id)&&$('#gate').hidden){ seen.add(x.target.id); peek(x.target.id==='list'?'¡Hasta la vista, baby!':'¡Viva México!'); } }),{threshold:.35});
 io.observe($('#list'));
-if(me.pw&&me.name){ api({action:'state'}).then(s=>{S=s; $('#gate').hidden=true; render(); tick(); reveal(); showHint();}).catch(showGate); } else showGate();
+if(me.pw&&me.name&&Date.now()-(me.ts||0)<SESSION){ $('#wbname').textContent=me.name; $('#gate').classList.add('back'); $('#gate').hidden=false; }
+else { if(me.pw){ me.pw=''; store.set('mx-me',me); } showGate(); }
 }
 </script>
 </body>
