@@ -1,0 +1,118 @@
+/**
+ * FIESTA MEXIKLUSKANA – Backend in Google Apps Script
+ * Die Daten landen in der Tabelle, an die dieses Skript gebunden ist
+ * (die Blätter "Flaschen" und "Drinks" werden automatisch angelegt).
+ */
+
+// ===== EINSTELLUNGEN =====
+const CONFIG = {
+  PASSWORD: 'mexikluskana',             // Passwort für die Gäste
+  GOALS: { blanco: 1, gold: 1, cointreau: 1, rum: 1, whisky: 1 },  // Ziel pro Flasche
+  PARTY_DATE: '2027-01-16T19:00',       // Datum und Uhrzeit (JJJJ-MM-TTTHH:MM)
+  PLACE: ''                             // z. B. 'Bei Familie Kluska, München'
+};
+
+// Seite direkt aus Apps Script (nur wenn eine Datei "Index" im Projekt liegt)
+function doGet() {
+  try {
+    return HtmlService.createHtmlOutputFromFile('Index')
+      .setTitle('Fiesta Mexikluskana')
+      .addMetaTag('viewport', 'width=device-width, initial-scale=1')
+      .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+  } catch (e) {
+    return ContentService.createTextOutput('{"ok":true}').setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+// Schnittstelle für die Seite auf GitHub Pages
+function doPost(e) {
+  let out;
+  try {
+    out = api(JSON.parse(e.postData.contents));
+  } catch (err) {
+    out = { error: String(err && err.message || err) };
+  }
+  return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON);
+}
+
+// Ein Einstieg für alle Aktionen der Seite
+function api(req) {
+  req = req || {};
+  if (String(req.pw) !== CONFIG.PASSWORD) throw new Error('BAD_PASSWORD');
+  const name = norm_(req.name);
+  if (!name) throw new Error('NO_NAME');
+  if (req.action === 'state') return state_();
+
+  const item = String(req.item || '');
+  if (!/^[a-z]{2,20}$/.test(item)) throw new Error('BAD_ITEM');
+
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    if (req.action === 'claim') {
+      if (!CONFIG.GOALS[item]) throw new Error('BAD_ITEM');
+      const sh = sheet_('Flaschen');
+      const exists = rows_(sh).some(r => r[2] === item && same_(r[1], name));
+      if (!exists) sh.appendRow([new Date(), name, item]);
+    } else if (req.action === 'unclaim') {
+      removeOne_(sheet_('Flaschen'), name, item);
+    } else if (req.action === 'drink') {
+      let qty = req.qty;
+      if (qty !== 'maybe') qty = Math.max(0, Math.min(99, parseInt(qty, 10) || 0));
+      const sh = sheet_('Drinks');
+      removeOne_(sh, name, item);
+      if (qty) sh.appendRow([new Date(), name, item, qty === 'maybe' ? 'Lust drauf' : qty]);
+    } else {
+      throw new Error('BAD_ACTION');
+    }
+    SpreadsheetApp.flush();
+  } finally {
+    lock.releaseLock();
+  }
+  return state_();
+}
+
+// ===== Hilfsfunktionen =====
+function state_() {
+  const b = rows_(sheet_('Flaschen'));
+  const d = rows_(sheet_('Drinks'));
+  const out = { bottles: {}, drinks: {}, party: { date: CONFIG.PARTY_DATE, place: CONFIG.PLACE } };
+  Object.keys(CONFIG.GOALS).forEach(k => {
+    out.bottles[k] = { goal: CONFIG.GOALS[k], names: b.filter(r => r[2] === k).map(r => String(r[1])) };
+  });
+  d.forEach(r => {
+    const k = String(r[2]);
+    const q = r[3] === 'Lust drauf' ? 'maybe' : Number(r[3]) || 0;
+    (out.drinks[k] = out.drinks[k] || []).push({ n: String(r[1]), q: q });
+  });
+  return out;
+}
+
+function sheet_(name) {
+  const ss = SpreadsheetApp.getActive();
+  let sh = ss.getSheetByName(name);
+  if (!sh) {
+    sh = ss.insertSheet(name);
+    sh.appendRow(name === 'Flaschen' ? ['Zeit', 'Name', 'Flasche'] : ['Zeit', 'Name', 'Drink', 'Menge']);
+    sh.setFrozenRows(1);
+    sh.getRange(1, 1, 1, sh.getLastColumn()).setFontWeight('bold');
+  }
+  return sh;
+}
+
+function rows_(sh) {
+  const v = sh.getDataRange().getValues();
+  v.shift();
+  return v.filter(r => r[1] !== '');
+}
+
+function removeOne_(sh, name, item) {
+  const v = sh.getDataRange().getValues();
+  for (let i = v.length - 1; i >= 1; i--) {
+    if (v[i][2] === item && same_(v[i][1], name)) { sh.deleteRow(i + 1); return true; }
+  }
+  return false;
+}
+
+function norm_(s) { return String(s || '').replace(/\s+/g, ' ').trim().slice(0, 30); }
+function same_(a, b) { return norm_(a).toLowerCase() === norm_(b).toLowerCase(); }
