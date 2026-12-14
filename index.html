@@ -38,6 +38,7 @@ button,input{font:inherit}button{cursor:pointer}
   <defs>
     <image id="hd" href="assets/head.webp" width="864" height="1152"/>
     <image id="bd" href="assets/body.webp" width="864" height="1152"/>
+    <image id="bb" href="assets/bodybar.webp" width="864" height="1152"/>
     <linearGradient id="fadeg" x1="0" y1="980" x2="0" y2="1150" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
     <mask id="fade" maskUnits="userSpaceOnUse" x="-200" y="-200" width="1300" height="1400"><rect x="-200" y="-200" width="1300" height="1400" fill="url(#fadeg)"/></mask>
     <path id="note" d="M0 0 V-52 L30 -42 V-28 L6 -36 V0Z M-11 0 a12 9 -20 1 0 22 0 a12 9 -20 1 0 -22 0Z"/>
@@ -304,9 +305,9 @@ nav button:hover,.chip:hover{background:rgba(255,255,255,.12)}
 .cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:22px;align-items:start}
 .cat{background:var(--card);color:var(--ink);border-radius:24px;padding:18px 20px 8px;box-shadow:0 8px 0 rgba(0,0,0,.15)}
 .cat h3{color:var(--terra);margin:0 0 4px}
-.item{display:grid;grid-template-columns:52px minmax(0,1fr) auto;column-gap:12px;row-gap:8px;align-items:center;padding:14px 10px;margin:0 -10px;border-top:2px dashed var(--line);border-radius:14px;transition:background .3s}
+.item{display:grid;grid-template-columns:60px minmax(0,1fr) auto;column-gap:12px;row-gap:8px;align-items:center;padding:14px 10px;margin:0 -10px;border-top:2px dashed var(--line);border-radius:14px;transition:background .3s}
 .cat h3+.item{border-top:0}
-.item>svg{width:52px;height:52px;display:block;grid-row:span 2;align-self:start;transition:transform .3s}
+.item>svg{width:60px;height:60px;display:block;grid-row:span 2;align-self:start;transition:transform .3s}
 .item.on>svg{animation:clink 1.4s ease-in-out infinite}
 @keyframes clink{0%,100%{transform:rotate(0)}25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}
 .item b{display:block;font-size:18px}
@@ -396,7 +397,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 <footer>
   <div class="wrap">
     <span>Fiesta Mexikluskana · hecho con amor y tequila</span>
-    <span><button class="chip" id="anim">Animationen aus</button><button class="chip" id="rename">Name ändern</button></span>
+    <span><button class="chip" id="anim">Animationen aus</button><button class="chip" id="rename">Name ändern</button><button class="chip" id="logout">Abmelden</button></span>
   </div>
 </footer>
 
@@ -444,36 +445,36 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 const DEMO={password:'fiesta',goals:{blanco:1,gold:1,cointreau:1,rum:1,whisky:1},date:'2026-12-19T17:00',place:''};
 
 const BOTTLES=[
- {k:'blanco',name:'Tequila Blanco',label:'BLANCO',liq:'#e6f2fb',cap:'#00857f',tint:'#dff3f1',w:28,s:54,d:'Klar und frisch. Die Basis für Margarita, Paloma und Shots.'},
- {k:'gold',name:'Tequila Gold',label:'GOLD',liq:'#f2b233',cap:'#2b0b33',tint:'#fff1c2',w:30,s:58,d:'Goldgelb und mild. Gehört in die Kluskarita.'},
- {k:'cointreau',name:'Cointreau',label:'COINTREAU',liq:'#f7c873',cap:'#f26b1d',tint:'#ffe3cc',w:31,s:62,d:'Orangenlikör, der heimliche Star jeder Margarita.'},
- {k:'rum',name:'Weißer Rum',label:'RUM',liq:'#f5ead0',cap:'#2f9e44',tint:'#e3f3dc',w:22,s:44,d:'Für Daiquiri, Mojito und Cuba Libre.'},
- {k:'whisky',name:'Whisky',label:'WHISKY',liq:'#b8621b',cap:'#d62839',tint:'#f9dfc4',w:27,s:48,d:'Für alle, die es kräftiger mögen, pur oder als Whisky Sour.'}
+ {k:'blanco',name:'Tequila Blanco',shape:'tequila',label:'TEQUILA',sub:'BLANCO · 100% AGAVE',agave:1,liq:'#f4fbff',liq2:'#d5e9f2',lvl:66,cap:'#00857f',tint:'#dff3f1',d:'Klar und frisch. Die Basis für Margarita, Paloma und Shots.'},
+ {k:'gold',name:'Tequila Gold',shape:'tequila',label:'TEQUILA',sub:'GOLD · REPOSADO',agave:1,liq:'#ffd36a',liq2:'#d98d12',lvl:66,cap:'#b8862b',tint:'#fff1c2',d:'Goldgelb und mild. Gehört in die Kluskarita.'},
+ {k:'cointreau',name:'Cointreau',shape:'square',label:'COINTREAU',sub:'ORANGENLIKÖR',liq:'#ffd08a',liq2:'#e88a1f',lvl:74,cap:'#f26b1d',tint:'#ffe3cc',d:'Orangenlikör, der heimliche Star jeder Margarita.'},
+ {k:'rum',name:'Weißer Rum',shape:'round',label:'RON',sub:'BLANCO · CARTA BLANCA',liq:'#fbf7ec',liq2:'#e3dccb',lvl:64,cap:'#2f9e44',tint:'#e3f3dc',d:'Für Daiquiri, Mojito und Cuba Libre.'},
+ {k:'whisky',name:'Whisky',shape:'whisky',label:'WHISKY',sub:'OLD RESERVE',liq:'#d9822b',liq2:'#7a3b0c',lvl:72,cap:'#2b0b33',tint:'#f9dfc4',d:'Für alle, die es kräftiger mögen, pur oder als Whisky Sour.'}
 ];
 const CATS=[
  {name:'Cocktails',items:[
-  {k:'kluskarita',name:'Kluskarita',ic:'cocktail',c:'#ffa53a',d:'Margarita mit Tequila Gold, Mango und Chili-Salz-Rand.',house:1},
-  {k:'margarita',name:'Margarita',ic:'cocktail',c:'#c8f26a',d:'Tequila Blanco, Cointreau, Limette, Salzrand.'},
-  {k:'daiquiri',name:'Strawberry Daiquiri',ic:'cocktail',c:'#ff4f7b',d:'Weißer Rum, Erdbeeren, Limette, Crushed Ice.'},
-  {k:'paloma',name:'Paloma',ic:'long',c:'#ffb3a7',d:'Tequila Blanco, Grapefruit-Limo, Limette. Mexikos Lieblingsdrink.'},
-  {k:'sunrise',name:'Tequila Sunrise',ic:'long',c:'#ff9f1c',d:'Tequila, Orangensaft und Grenadine.'},
-  {k:'mojito',name:'Mojito',ic:'long',c:'#b7e4a0',d:'Weißer Rum, Minze, Limette, Rohrzucker, Soda.'},
-  {k:'cubalibre',name:'Cuba Libre',ic:'long',c:'#6b3e1d',d:'Rum, Cola und viel Limette.'},
-  {k:'whiskysour',name:'Whisky Sour',ic:'low',c:'#e9b44c',d:'Whisky, Zitrone, Zuckersirup.'}]},
+  {k:'kluskarita',name:'Kluskarita',ic:'cocktail',c:'#ffc46b',c2:'#f28a1a',rim:'#d62839',d:'Margarita mit Tequila Gold, Mango und Chili-Salz-Rand.',house:1},
+  {k:'margarita',name:'Margarita',ic:'cocktail',c:'#e8fbb0',c2:'#b5dd4a',d:'Tequila Blanco, Cointreau, Limette, Salzrand.'},
+  {k:'daiquiri',name:'Strawberry Daiquiri',ic:'coupe',c:'#ff7f9e',c2:'#d81b48',d:'Weißer Rum, Erdbeeren, Limette, Crushed Ice.'},
+  {k:'paloma',name:'Paloma',ic:'long',c:'#ffd3cb',c2:'#ff8f80',straw:'#e4007c',d:'Tequila Blanco, Grapefruit-Limo, Limette. Mexikos Lieblingsdrink.'},
+  {k:'sunrise',name:'Tequila Sunrise',ic:'long',c:'#ffd24a',c2:'#e5383b',d:'Tequila, Orangensaft und Grenadine.'},
+  {k:'mojito',name:'Mojito',ic:'long',c:'#eefbe0',c2:'#b7e4a0',mint:1,d:'Weißer Rum, Minze, Limette, Rohrzucker, Soda.'},
+  {k:'cubalibre',name:'Cuba Libre',ic:'long',c:'#7a4320',c2:'#2a1206',d:'Rum, Cola und viel Limette.'},
+  {k:'whiskysour',name:'Whisky Sour',ic:'low',c:'#f5d27a',c2:'#d99a2b',foam:1,d:'Whisky, Zitrone, Zuckersirup.'}]},
  {name:'Shots',items:[
-  {k:'shot',name:'Tequila-Shot',ic:'shot',c:'#f5f0e1',d:'Salz lecken, Shot, in die Limette beißen. ¡Arriba!'}]},
+  {k:'shot',name:'Tequila-Shot',ic:'shot',c:'#fbf8ee',c2:'#e9e1c8',d:'Salz lecken, Shot, in die Limette beißen. ¡Arriba!'}]},
  {name:'Bier',items:[
-  {k:'helles',name:'Helles',ic:'mug',c:'#f7c948',d:'Frisch und süffig.'},
-  {k:'weizen',name:'Weißbier',ic:'weizen',c:'#f2a93b',d:'Hefeweizen, naturtrüb.'},
-  {k:'dunkel',name:'Dunkles Weißbier',ic:'weizen',c:'#8a4b1c',d:'Dunkles Hefeweizen, malzig.'},
-  {k:'alkfrei',name:'Alkoholfreies Bier',ic:'mug',c:'#f3e3a0',d:'Volles Bier, null Promille.'}]},
+  {k:'helles',name:'Helles',ic:'mug',c:'#ffe27a',c2:'#e9a514',d:'Frisch und süffig.'},
+  {k:'weizen',name:'Weißbier',ic:'weizen',c:'#ffd27a',c2:'#e08a1e',d:'Hefeweizen, naturtrüb.'},
+  {k:'dunkel',name:'Dunkles Weißbier',ic:'weizen',c:'#b0662a',c2:'#4a2208',d:'Dunkles Hefeweizen, malzig.'},
+  {k:'alkfrei',name:'Alkoholfreies Bier',ic:'mug',c:'#fff0a8',c2:'#e8c049',d:'Volles Bier, null Promille.'}]},
  {name:'Alkoholfrei',items:[
-  {k:'virgin',name:'Virgin Kluskarita',ic:'cocktail',c:'#ffb347',d:'Mango, Limette, Agavensirup und Chili-Salz-Rand, ohne Tequila.'},
-  {k:'nojito',name:'Nojito',ic:'long',c:'#c9f0b5',d:'Minze, Limette, Soda. Mojito ohne Rum.'},
-  {k:'jamaica',name:'Agua de Jamaica',ic:'long',c:'#c2185b',d:'Hibiskus-Eistee wie in Mexiko.'},
-  {k:'cola',name:'Cola',ic:'long',c:'#4a2c1a',d:'Mit Eis und Limette.'},
-  {k:'schorle',name:'Apfelschorle',ic:'long',c:'#f3d27a',d:'Spritzig und erfrischend.'},
-  {k:'wasser',name:'Wasser',ic:'low',c:'#d7eef9',d:'Still oder sprudelnd.'}]},
+  {k:'virgin',name:'Virgin Kluskarita',ic:'cocktail',c:'#ffd9a0',c2:'#f5a23a',rim:'#d62839',d:'Mango, Limette, Agavensirup und Chili-Salz-Rand, ohne Tequila.'},
+  {k:'nojito',name:'Nojito',ic:'long',c:'#f4fff0',c2:'#c9f0b5',mint:1,d:'Minze, Limette, Soda. Mojito ohne Rum.'},
+  {k:'jamaica',name:'Agua de Jamaica',ic:'long',c:'#e0457f',c2:'#8a0f3f',d:'Hibiskus-Eistee wie in Mexiko.'},
+  {k:'cola',name:'Cola',ic:'long',c:'#6b3a1c',c2:'#1f0d04',straw:'#d62839',d:'Mit Eis und Limette.'},
+  {k:'schorle',name:'Apfelschorle',ic:'long',c:'#fff1b8',c2:'#e7c25a',d:'Spritzig und erfrischend.'},
+  {k:'wasser',name:'Wasser',ic:'low',c:'#ffffff',c2:'#cfe9f6',d:'Still oder sprudelnd.'}]},
  {name:'Für Kinder',items:[
   {k:'pinata',name:'Piñata-Punch',ic:'kids',c:'#ff6f91',d:'Erdbeer-Bananen-Smoothie mit Strohhalm.'},
   {k:'kidsunrise',name:'Kinder-Sunrise',ic:'kids',c:'#ffa94d',d:'Orangensaft mit Grenadine, wie bei den Großen.'},
@@ -524,25 +525,38 @@ const blink=`<g fill="#d99b78">${[[379,451],[495,445]].map(([x,y])=>`<ellipse cx
 function headG(d){return `<g><animateTransform attributeName="transform" type="rotate" values="-2.5 450 640;2.5 450 640;-2.5 450 640" dur="${d}s" repeatCount="indefinite"/><use href="#hd"/>${blink}</g>`;}
 function hombre(v){
   if(v==='bar'){
-    const shaker=`<path d="M-40 0 L-46 -150 L46 -150 L40 0Z" fill="#dfe6ea" stroke="#2b0b33" stroke-width="8"/><path d="M-38 -150 L-24 -205 L24 -205 L38 -150Z" fill="#b8c4ca" stroke="#2b0b33" stroke-width="8"/><rect x="-15" y="-232" width="30" height="28" rx="6" fill="#90a4ae" stroke="#2b0b33" stroke-width="7"/><path d="M-22 -130 V-24" stroke="#fff" stroke-width="10" opacity=".8"/><path d="M-46 -80 H46" stroke="#d62839" stroke-width="12"/>`;
-    return `<svg viewBox="-70 60 1004 1110" aria-hidden="true"><g><animateTransform attributeName="transform" type="translate" values="0 0;0 -14;0 0" dur=".5s" repeatCount="indefinite"/>
-      ${headG(1)}
-      <path d="M200 690 Q450 620 700 690 L800 1170 H100Z" fill="#fbf6ee" stroke="#2b0b33" stroke-width="8"/>
-      <path d="M200 690 L370 700 L350 1170 H100Z M700 690 L530 700 L550 1170 H800Z" fill="#2b0b33"/>
-      <path d="M205 700 L360 712 L342 1170 M695 700 L540 712 L558 1170" stroke="#ffc72c" stroke-width="10" fill="none" stroke-dasharray="4 18" stroke-linecap="round"/>
-      <path d="M360 650 L540 650 L450 790Z" fill="#d62839" stroke="#2b0b33" stroke-width="7" stroke-linejoin="round"/><circle cx="450" cy="680" r="26" fill="#b81f2e" stroke="#2b0b33" stroke-width="6"/>
-      <path d="M262 712 Q160 730 122 640" stroke="#2b0b33" stroke-width="104" stroke-linecap="round" fill="none"/><path d="M262 712 Q160 730 122 640" stroke="#fbf6ee" stroke-width="86" stroke-linecap="round" fill="none"/>
-      <g transform="translate(650 730)"><g><animateTransform attributeName="transform" type="rotate" values="8;38;8" dur=".3s" repeatCount="indefinite"/>
-        <path d="M0 0 L50 -230" stroke="#2b0b33" stroke-width="104" stroke-linecap="round"/><path d="M0 0 L50 -230" stroke="#fbf6ee" stroke-width="86" stroke-linecap="round"/>
-        <g transform="translate(56 -250)">${shaker}</g><circle cx="52" cy="-250" r="44" fill="#e8b08a" stroke="#2b0b33" stroke-width="7"/></g></g>
-      </g>
-      <rect x="-70" y="900" width="1004" height="280" fill="#8a5a2b" stroke="#2b0b33" stroke-width="8"/>
-      <rect x="-80" y="880" width="1024" height="44" rx="10" fill="#a86f38" stroke="#2b0b33" stroke-width="8"/>
-      <path d="M-70 980 ${'l36 -30 l36 30 '.repeat(14)}" stroke="#ffc72c" stroke-width="12" fill="none"/>
-      <text x="432" y="1110" text-anchor="middle" font-family="Bungee,sans-serif" font-size="104" fill="#ffc72c" stroke="#2b0b33" stroke-width="5">CANTINA</text>
-      <g transform="translate(-10 880) scale(2.4)"><path d="M-16 0 V-40 L-6 -54 V-80 H6 V-54 L16 -40 V0Z" fill="#f2b233" stroke="#2b0b33" stroke-width="3"/><rect x="-12" y="-34" width="24" height="18" fill="#fff" stroke="#2b0b33" stroke-width="2"/></g>
-      <g transform="translate(880 880) scale(2.4)"><path d="M-16 0 V-40 L-6 -54 V-80 H6 V-54 L16 -40 V0Z" fill="#e6f2fb" stroke="#2b0b33" stroke-width="3"/><rect x="-12" y="-34" width="24" height="18" fill="#fff" stroke="#2b0b33" stroke-width="2"/></g>
-      <use href="#lime" x="70" y="818" width="80" height="80"/>
+    const shaker=`<defs><linearGradient id="met" x1="0" x2="1"><stop offset="0" stop-color="#6f7b82"/><stop offset=".22" stop-color="#c9d2d7"/><stop offset=".42" stop-color="#ffffff"/><stop offset=".62" stop-color="#aeb9bf"/><stop offset="1" stop-color="#5d686e"/></linearGradient></defs>
+      <path d="M-46 -270 L-58 -470 L58 -470 L46 -270Z" fill="url(#met)" stroke="#3a2216" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M-58 -470 L-50 -500 L50 -500 L58 -470Z" fill="#9aa6ac" stroke="#3a2216" stroke-width="6"/>
+      <path d="M-48 -500 Q-40 -560 0 -566 Q40 -560 48 -500Z" fill="url(#met)" stroke="#3a2216" stroke-width="6"/>
+      <rect x="-16" y="-590" width="32" height="28" rx="8" fill="url(#met)" stroke="#3a2216" stroke-width="6"/>
+      <path d="M-30 -300 L-38 -450" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".85"/>
+      <g fill="#e8f4ff" opacity=".9"><circle cx="24" cy="-330" r="5"/><circle cx="12" cy="-400" r="4"/><circle cx="30" cy="-430" r="3"/><circle cx="-10" cy="-360" r="3"/></g>`;
+    const cuff=Array.from({length:6},(_,i)=>`<path d="M${-40+i*16} -236 l5 -6 l5 6 l-5 6Z" fill="${['#d62839','#2f9e44','#00857f'][i%3]}"/>`).join('');
+    const arm=`<g transform="translate(690 770)"><g><animateTransform attributeName="transform" type="rotate" values="14;40;14" dur=".32s" repeatCount="indefinite"/>
+      <path d="M-74 40 C-86 -60 -66 -170 -52 -250 L52 -250 C66 -170 86 -60 74 40Z" fill="#f7f0e3" stroke="#3a2216" stroke-width="7" stroke-linejoin="round"/>
+      <path d="M-40 -40 Q-10 -60 20 -30 M-30 -120 Q0 -140 34 -110 M-48 0 Q-20 20 10 0" stroke="#d8ccb6" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path d="M44 -230 C56 -160 66 -80 60 20" stroke="#e0d4bd" stroke-width="14" fill="none" stroke-linecap="round"/>
+      <rect x="-54" y="-262" width="108" height="40" rx="10" fill="#fbf6ec" stroke="#3a2216" stroke-width="6"/>${cuff}
+      ${shaker}
+      <path d="M-50 -300 Q-56 -258 -30 -246 L34 -246 Q60 -256 54 -300 Q50 -326 20 -326 L-24 -326 Q-48 -326 -50 -300Z" fill="#eab48e" stroke="#3a2216" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M-24 -326 Q-34 -306 -20 -296 M0 -326 Q-8 -306 4 -296 M24 -324 Q18 -304 30 -296" stroke="#a8684a" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M-50 -300 Q-76 -296 -70 -270 Q-60 -256 -40 -268" fill="#eab48e" stroke="#3a2216" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M30 -270 Q40 -262 46 -276" stroke="#d6936e" stroke-width="5" fill="none" stroke-linecap="round"/>
+      </g></g>`;
+    const flap=`<defs><pattern id="ser" width="60" height="60" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><rect width="60" height="60" fill="#d62839"/><rect y="6" width="60" height="9" fill="#f26b1d"/><rect y="17" width="60" height="6" fill="#ffc72c"/><rect y="26" width="60" height="12" fill="#2a9fb0"/><rect y="40" width="60" height="3" fill="#fff"/><rect y="46" width="60" height="6" fill="#7cc6d6"/></pattern></defs>
+      <path d="M604 700 Q690 660 760 704 Q800 740 806 800 L640 800 Q600 760 604 700Z" fill="url(#ser)" stroke="#3a2216" stroke-width="7" stroke-linejoin="round"/>
+      <path d="M612 712 Q690 680 752 716" stroke="#000" stroke-width="10" opacity=".12" fill="none"/>`;
+    const bottle=(x,liq,cap)=>`<g transform="translate(${x} 790) scale(2.3)"><path d="M-17 0 V-44 Q-17 -52 -6 -58 V-82 H6 V-58 Q17 -52 17 -44 V0Z" fill="${liq}" stroke="#2b0b33" stroke-width="2.5"/><rect x="-7" y="-92" width="14" height="12" rx="2" fill="${cap}" stroke="#2b0b33" stroke-width="2"/><rect x="-13" y="-36" width="26" height="20" rx="2" fill="#fffaf0" stroke="#2b0b33" stroke-width="1.5"/><path d="M-12 -46 V-6" stroke="#fff" stroke-width="3" opacity=".6" stroke-linecap="round"/></g>`;
+    return `<svg viewBox="-70 60 1004 1110" aria-hidden="true"><g><animateTransform attributeName="transform" type="translate" values="0 0;0 -12;0 0" dur=".5s" repeatCount="indefinite"/>
+      ${headG(1)}<use href="#bb"/>${arm}${flap}</g>
+      <rect x="-70" y="800" width="1004" height="380" fill="#7a4a22" stroke="#2b0b33" stroke-width="8"/>
+      <path d="M-70 860 H934 M-70 1120 H934" stroke="#5c3415" stroke-width="6"/>
+      <path d="M-70 900 ${'l36 -30 l36 30 '.repeat(14)}" stroke="#ffc72c" stroke-width="12" fill="none"/>
+      <rect x="-82" y="780" width="1028" height="44" rx="10" fill="#a86f38" stroke="#2b0b33" stroke-width="8"/>
+      <text x="432" y="1060" text-anchor="middle" font-family="Sancreek,Bungee,serif" font-size="120" fill="#ffc72c" stroke="#2b0b33" stroke-width="6" paint-order="stroke">Cantina</text>
+      ${bottle(-6,'#f2b233','#7a4a22')}${bottle(880,'#e6f2fb','#00857f')}
+      <use href="#lime" x="60" y="712" width="76" height="76"/><use href="#chili" x="768" y="720" width="70" height="70"/>
       </svg>`;
   }
   const vb=v==='peek'?'60 60 760 720':'-60 40 984 1120';
@@ -556,35 +570,91 @@ place('#fig-baile','baile','¡Una botella, por favor!');
 place('#fig-bar','bar','¿Qué quieres tomar?');
 place('#fig-peek','peek','');
 
-/* ===== Zeichnungen ===== */
+/* ===== Zeichnungen: Flaschen ===== */
+const SHAPES={
+  tequila:{nw:7,bw:23,sh:58,sc:14,r:6,cap:'cork'},
+  square:{nw:8,bw:28,sh:66,sc:6,r:4,cap:'screw'},
+  round:{nw:7,bw:25,sh:52,sc:22,r:18,cap:'screw'},
+  whisky:{nw:8,bw:27,sh:62,sc:8,r:8,cap:'screw'}
+};
 function bottleSVG(b){
-  const L=50-b.w,R=50+b.w,s=b.s;
-  const p=`M44 ${s} L44 16 L56 16 L56 ${s} Q${R} ${s+4} ${R} ${s+24} L${R} 144 Q${R} 154 ${R-10} 154 L${L+10} 154 Q${L} 154 ${L} 144 L${L} ${s+24} Q${L} ${s+4} 44 ${s} Z`;
-  const fs=Math.min(11,(2*b.w-14)/b.label.length*1.45).toFixed(1);
-  return `<svg viewBox="0 0 100 160" aria-hidden="true"><defs><clipPath id="c-${b.k}"><path d="${p}"/></clipPath></defs>
-  <path d="${p}" fill="#fff" fill-opacity=".55" stroke="#2b0b33" stroke-width="3"/>
-  <g clip-path="url(#c-${b.k})"><path d="M0 ${s+20} q12 -5 25 0 t25 0 t25 0 t25 0 V160 H0Z" fill="${b.liq}"><animateTransform attributeName="transform" type="translate" values="0 0;-25 0;0 0" dur="3s" repeatCount="indefinite"/></path></g>
-  <rect x="${L+6}" y="${s+42}" width="${2*b.w-12}" height="34" rx="6" fill="#fff" stroke="#2b0b33" stroke-width="2"/>
-  <text x="50" y="${s+63}" text-anchor="middle" font-family="Bungee,sans-serif" font-size="${fs}" fill="#2b0b33">${b.label}</text>
-  <rect x="41" y="6" width="18" height="14" rx="3" fill="${b.cap}"/>
-  <path d="M${L+6} ${s+30} V138" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/></svg>`;
+  const S=SHAPES[b.shape], k=b.k, L=50-S.bw, R=50+S.bw, y2=S.sh+S.sc*1.6;
+  const p=`M${50-S.nw} 22 V${S.sh} Q${50-S.nw} ${S.sh+S.sc} ${L} ${y2} V${162-S.r} Q${L} 162 ${L+S.r} 162 H${R-S.r} Q${R} 162 ${R} ${162-S.r} V${y2} Q${50+S.nw} ${S.sh+S.sc} ${50+S.nw} ${S.sh} V22Z`;
+  const lt=y2+6, ly=lt+30, lh=Math.min(46,150-ly);
+  const cap = S.cap==='cork'
+    ? `<rect x="${50-S.nw-2}" y="8" width="${2*S.nw+4}" height="16" rx="3" fill="url(#ck-${k})" stroke="#3a2216" stroke-width="1.5"/><rect x="${50-S.nw-5}" y="4" width="${2*S.nw+10}" height="7" rx="3.5" fill="${b.cap}" stroke="#2b0b33" stroke-width="1.5"/>`
+    : `<rect x="${50-S.nw-1}" y="8" width="${2*S.nw+2}" height="16" rx="2" fill="${b.cap}" stroke="#2b0b33" stroke-width="1.5"/><path d="M${50-S.nw+2} 11 V21 M${50-S.nw+6} 11 V21 M${50-S.nw+10} 11 V21 M${50+S.nw-6} 11 V21 M${50+S.nw-2} 11 V21" stroke="#000" stroke-width="1" opacity=".35"/>`;
+  return `<svg viewBox="0 0 100 170" aria-hidden="true"><defs>
+    <clipPath id="c-${k}"><path d="${p}"/></clipPath>
+    <linearGradient id="lq-${k}" x1="0" x2="1"><stop offset="0" stop-color="${b.liq2}"/><stop offset=".45" stop-color="${b.liq}"/><stop offset="1" stop-color="${b.liq2}"/></linearGradient>
+    <linearGradient id="gl-${k}" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".25" stop-color="#fff" stop-opacity=".05"/><stop offset=".8" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient>
+    <linearGradient id="lb-${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf6"/><stop offset="1" stop-color="#efe2c4"/></linearGradient>
+    <linearGradient id="ck-${k}" x1="0" x2="1"><stop offset="0" stop-color="#a8763f"/><stop offset=".5" stop-color="#d9a86a"/><stop offset="1" stop-color="#8d5f30"/></linearGradient></defs>
+  <ellipse cx="50" cy="164" rx="${S.bw+8}" ry="4" fill="#000" opacity=".18"/>
+  <path d="${p}" fill="#eef6f8" fill-opacity=".35"/>
+  <g clip-path="url(#c-${k})"><path d="M-30 ${b.lvl} q12 -4 25 0 t25 0 t25 0 t25 0 t25 0 V170 H-30Z" fill="url(#lq-${k})"><animateTransform attributeName="transform" type="translate" values="0 0;25 0;0 0" dur="3s" repeatCount="indefinite"/></path></g>
+  <path d="${p}" fill="url(#gl-${k})" stroke="#2b0b33" stroke-opacity=".85" stroke-width="2.5"/>
+  <rect x="${50-S.nw}" y="${S.sh-14}" width="${2*S.nw}" height="7" fill="${b.cap}" opacity=".9"/>
+  <rect x="${L+4}" y="${ly}" width="${2*S.bw-8}" height="${lh}" rx="${b.shape==='round'?10:3}" fill="url(#lb-${k})" stroke="#2b0b33" stroke-width="1.4"/>
+  <rect x="${L+7}" y="${ly+3}" width="${2*S.bw-14}" height="${lh-6}" rx="2" fill="none" stroke="${b.cap}" stroke-width="1.2"/>
+  ${b.agave?`<path d="M50 ${ly+16} l-3 -9 l3 3 l3 -3Z M50 ${ly+16} l-8 -6 l5 1Z M50 ${ly+16} l8 -6 l-5 1Z" fill="#2f9e44"/>`:''}
+  <text x="50" y="${ly+(b.agave?27:20)}" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="${Math.min(9,(2*S.bw-16)/b.label.length*1.6).toFixed(1)}" fill="#2b0b33" letter-spacing=".4">${b.label}</text>
+  <text x="50" y="${ly+(b.agave?35:30)}" text-anchor="middle" font-family="Georgia,serif" font-size="4.6" fill="#6b4f60" letter-spacing=".5">${b.sub}</text>
+  <path d="M${L+5} ${y2+4} V${ly-4} M${L+5} ${ly+lh+4} V150" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".75"/>
+  <path d="M${R-5} ${y2+10} V${ly-6}" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".5"/>
+  <path d="M${50-S.nw+2} 26 V${S.sh-16}" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+  ${cap}</svg>`;
 }
-function icon(t,c){
-  const s='stroke="#2b0b33" stroke-width="3" stroke-linejoin="round"';
-  const G={
-   cocktail:`<path d="M8 14 H52 Q46 32 33 34 V48 L42 54 H18 L27 48 V34 Q14 32 8 14Z" fill="${c}" ${s}/><circle cx="50" cy="14" r="7" fill="#9be15d" ${s}/>`,
-   long:`<path d="M18 10 H42 L39 56 H21Z" fill="${c}" ${s}/><path d="M35 2 L31 30" stroke="#00857f" stroke-width="4" stroke-linecap="round"/><circle cx="42" cy="12" r="7" fill="#9be15d" ${s}/>`,
-   low:`<path d="M13 22 H47 L44 54 H16Z" fill="${c}" ${s}/><rect x="21" y="28" width="11" height="11" rx="2" fill="#fff" opacity=".75"/>`,
-   shot:`<path d="M21 22 H41 L38 54 H24Z" fill="${c}" ${s}/><circle cx="45" cy="18" r="9" fill="#9be15d" ${s}/><circle cx="16" cy="14" r="3" fill="#fff" ${s}/>`,
-   mug:`<rect x="12" y="16" width="28" height="40" rx="4" fill="${c}" ${s}/><path d="M40 24 h7 a6 6 0 0 1 6 6 v10 a6 6 0 0 1 -6 6 h-7" fill="none" ${s}/><path d="M10 18 q5 -11 15 -5 q9 -8 17 3 Z" fill="#fff" ${s}/>`,
-   weizen:`<path d="M22 8 Q15 22 20 36 Q24 46 22 56 H38 Q36 46 40 36 Q45 22 38 8Z" fill="${c}" ${s}/><path d="M21 10 q9 -10 18 0Z" fill="#fff" ${s}/>`,
-   kids:`<rect x="16" y="20" width="28" height="36" rx="9" fill="${c}" ${s}/><path d="M34 20 L39 3" stroke="#00857f" stroke-width="4" stroke-linecap="round"/><path d="M30 29 l3 6 6.5 1 -4.7 4.5 1.1 6.5 -5.9 -3.1 -5.9 3.1 1.1 -6.5 -4.7 -4.5 6.5 -1Z" fill="#ffc72c" stroke="#2b0b33" stroke-width="1.5"/>`
-  };
-  if(c==='#ffa53a'&&t==='cocktail') G.cocktail=`<path d="M8 14 H52 Q46 32 33 34 V48 L42 54 H18 L27 48 V34 Q14 32 8 14Z" fill="${c}" ${s}/><path d="M8 14 H52" stroke="#d62839" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="14" r="7" fill="#9be15d" ${s}/>`;
-  return `<svg viewBox="0 0 60 60" aria-hidden="true">${G[t]}</svg>`;
+
+/* ===== Zeichnungen: Gläser ===== */
+function icon(i){
+  const k=i.k, c=i.c, c2=i.c2||c, o='stroke="#2b0b33" stroke-opacity=".8" stroke-width="1.6" stroke-linejoin="round"';
+  const defs=`<defs><linearGradient id="q-${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".85"/><stop offset="1" stop-color="${c2}"/></linearGradient>
+    <linearGradient id="w-${k}" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".3" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity=".25"/></linearGradient></defs>`;
+  const ice=(x,y,s)=>`<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="2" fill="#fff" fill-opacity=".45" stroke="#fff" stroke-opacity=".9" stroke-width="1" transform="rotate(${(x*7)%20-10} ${x+s/2} ${y+s/2})"/>`;
+  const limeW=(x,y,r)=>`<g transform="translate(${x} ${y})"><circle r="${r}" fill="#5aa52c" stroke="#2d6b25" stroke-width="1"/><circle r="${r*.8}" fill="#d6f28a"/><path d="M0 ${-r*.8} V${r*.8} M${-r*.8} 0 H${r*.8} M${-r*.56} ${-r*.56} L${r*.56} ${r*.56} M${r*.56} ${-r*.56} L${-r*.56} ${r*.56}" stroke="#9bd060" stroke-width=".8"/></g>`;
+  const drops=`<g fill="#fff" opacity=".8"><circle cx="20" cy="44" r="1"/><circle cx="38" cy="38" r=".8"/><circle cx="24" cy="52" r=".9"/></g>`;
+  const shadow=`<ellipse cx="32" cy="61" rx="16" ry="2" fill="#000" opacity=".15"/>`;
+  let g='';
+  switch(i.ic){
+    case 'cocktail': g=`${shadow}<path d="M8 14 H56 Q50 32 35 35 V50 Q35 54 44 57 H20 Q29 54 29 50 V35 Q14 32 8 14Z" fill="url(#w-${k})" ${o}/>
+      <path d="M11 17 H53 Q47 31 32 32 Q17 31 11 17Z" fill="url(#q-${k})"/><path d="M8 14 H56" stroke="${i.rim||'#fff'}" stroke-width="3" stroke-linecap="round" stroke-dasharray="1.5 2.5"/>
+      ${limeW(52,14,7)}<path d="M14 18 Q22 28 30 30" stroke="#fff" stroke-width="1.5" fill="none" opacity=".7"/>`; break;
+    case 'coupe': g=`${shadow}<path d="M8 18 Q8 38 32 39 Q56 38 56 18Z" fill="url(#q-${k})" ${o}/><path d="M8 18 Q32 14 56 18" fill="#ffd0dc" ${o}/>
+      <path d="M31 39 V53 M33 39 V53" ${o}/><ellipse cx="32" cy="56" rx="12" ry="2.5" fill="#fff" ${o}/><path d="M13 24 Q16 34 26 36" stroke="#fff" stroke-width="1.6" fill="none" opacity=".6"/>
+      <g transform="translate(50 15) rotate(20)"><path d="M0 -3 Q8 -4 7 4 Q4 11 0 13 Q-4 11 -7 4 Q-8 -4 0 -3Z" fill="#e8002d" stroke="#7a1020" stroke-width="1"/><path d="M-4 -3 L0 -8 L4 -3Z" fill="#3aa33a"/><g fill="#ffe08a"><circle cx="-2" cy="2" r=".7"/><circle cx="2" cy="5" r=".7"/><circle cx="-1" cy="8" r=".7"/></g></g>`; break;
+    case 'long': g=`${shadow}<path d="M17 8 H45 L42 58 Q42 60 40 60 H22 Q20 60 20 58Z" fill="url(#w-${k})" ${o}/>
+      <path d="M18.5 18 H43.5 L41.5 57 H20.5Z" fill="url(#q-${k})"/>${ice(22,20,9)}${ice(31,26,9)}${ice(23,33,8)}
+      <path d="M36 2 L30 40" stroke="${i.straw||'#00857f'}" stroke-width="2.6" stroke-linecap="round"/>${limeW(44,11,7)}
+      ${i.mint?`<path d="M24 16 q-6 -6 0 -10 q4 4 0 10Z M28 16 q2 -8 8 -6 q-2 6 -8 6Z" fill="#3aa33a" stroke="#1d5a2a" stroke-width=".8"/>`:''}
+      <path d="M20 12 L22.5 54" stroke="#fff" stroke-width="2" opacity=".7" stroke-linecap="round"/>${drops}`; break;
+    case 'low': g=`${shadow}<path d="M12 22 H52 L49 58 Q49 60 46 60 H18 Q15 60 15 58Z" fill="url(#w-${k})" ${o}/>
+      <path d="M13.5 32 H50.5 L48.5 57 H16.5Z" fill="url(#q-${k})"/>${i.foam?`<path d="M13.5 32 H50.5 L50 36 H14Z" fill="#fffaf0"/>`:''}${ice(22,30,14)}
+      ${i.foam?`<circle cx="40" cy="28" r="5" fill="#ff3b4f" stroke="#7a1020" stroke-width="1"/><path d="M40 23 q2 -4 5 -4" stroke="#2f9e44" stroke-width="1.2" fill="none"/>`:''}
+      <path d="M15 25 L17.5 56" stroke="#fff" stroke-width="2" opacity=".7" stroke-linecap="round"/>${drops}`; break;
+    case 'shot': g=`${shadow}<path d="M20 24 H40 L37.5 58 Q37 60 35 60 H25 Q23 60 22.5 58Z" fill="url(#w-${k})" ${o}/>
+      <path d="M21 30 H39 L37 57 H23Z" fill="url(#q-${k})"/><path d="M22 27 L24 55" stroke="#fff" stroke-width="1.6" opacity=".7"/>
+      <path d="M46 26 A12 12 0 0 1 58 38 L46 38Z" fill="#5aa52c" stroke="#2d6b25" stroke-width="1"/><path d="M47.5 28 A10 10 0 0 1 56.5 37 L47.5 37Z" fill="#d6f28a"/>
+      <path d="M4 58 Q9 48 14 58Z" fill="#fff" stroke="#c9c9c9" stroke-width=".8"/><g fill="#fff"><circle cx="6" cy="49" r=".9"/><circle cx="11" cy="46" r=".9"/></g>`; break;
+    case 'mug': g=`${shadow}<path d="M44 22 h6 a7 7 0 0 1 7 7 v14 a7 7 0 0 1 -7 7 h-6" fill="none" stroke="#2b0b33" stroke-opacity=".8" stroke-width="4"/><path d="M44 22 h6 a7 7 0 0 1 7 7 v14 a7 7 0 0 1 -7 7 h-6" fill="none" stroke="#fff" stroke-width="2" opacity=".6"/>
+      <rect x="10" y="16" width="35" height="44" rx="4" fill="url(#w-${k})" ${o}/><rect x="12" y="22" width="31" height="36" rx="2" fill="url(#q-${k})"/>
+      <g fill="#fff" opacity=".7"><circle cx="20" cy="40" r="1"/><circle cx="30" cy="48" r="1.2"/><circle cx="34" cy="34" r=".9"/><circle cx="24" cy="30" r=".8"/></g>
+      <path d="M8 20 Q8 10 16 12 Q20 5 28 9 Q36 5 40 11 Q48 11 46 20 Q42 24 27 23 Q12 24 8 20Z" fill="#fffaf0" stroke="#2b0b33" stroke-opacity=".6" stroke-width="1.2"/>
+      <path d="M15 24 V56 M23 24 V56 M31 24 V56 M39 24 V56" stroke="#fff" stroke-width="1.2" opacity=".35"/>`; break;
+    case 'weizen': g=`${shadow}<path d="M20 4 Q14 22 20 36 Q24 46 22 58 Q22 60 24 60 H40 Q42 60 42 58 Q40 46 44 36 Q50 22 44 4Z" fill="url(#w-${k})" ${o}/>
+      <path d="M19 16 Q15 26 21 36 Q25 46 23 57 H41 Q39 46 43 36 Q49 26 45 16Z" fill="url(#q-${k})"/>
+      <path d="M17 18 Q16 4 26 6 Q32 0 40 6 Q48 4 47 18 Q32 21 17 18Z" fill="#fffaf0" stroke="#2b0b33" stroke-opacity=".6" stroke-width="1.2"/>
+      <g fill="#fff" opacity=".7"><circle cx="30" cy="30" r="1"/><circle cx="35" cy="44" r="1.1"/><circle cx="28" cy="50" r=".8"/></g><path d="M21 20 Q19 30 24 38" stroke="#fff" stroke-width="1.8" fill="none" opacity=".7"/>`; break;
+    case 'kids': g=`${shadow}<path d="M14 18 H50 L46 58 Q46 60 43 60 H21 Q18 60 18 58Z" fill="${c}" ${o}/><path d="M14 18 H50 L49.5 24 H14.5Z" fill="#fff" opacity=".5"/>
+      <path d="M38 4 L33 40" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M38 4 L33 40" stroke="#e4007c" stroke-width="4" stroke-linecap="round" stroke-dasharray="3 3"/>
+      <path d="M32 30 l2.6 5.4 5.9 .8 -4.3 4.1 1 5.9 -5.2 -2.8 -5.2 2.8 1 -5.9 -4.3 -4.1 5.9 -.8Z" fill="#ffc72c" stroke="#2b0b33" stroke-width="1.2"/>
+      <path d="M17 22 L20.5 56" stroke="#fff" stroke-width="2" opacity=".6" stroke-linecap="round"/>`; break;
+  }
+  return `<svg viewBox="0 0 64 64" aria-hidden="true">${defs}${g}</svg>`;
 }
+
 const ctl=`<div class="ctl"><button class="want" data-q="want">Will ich!</button><div class="pick"><span class="lbl">Wie viele?</span><button class="st" data-q="-1" aria-label="Weniger">−</button><output class="qty">1</output><button class="st" data-q="1" aria-label="Mehr">+</button><button class="open" data-q="open" aria-pressed="false">Weiß noch nicht</button><button class="x" data-q="0" aria-label="Entfernen" title="Entfernen">×</button></div></div>`;
-$('#cats').innerHTML=CATS.map(c=>`<div class="cat rv"><h3>${c.name}</h3>${c.items.map(i=>`<div class="item${i.house?' house':''}" id="d-${i.k}" data-k="${i.k}">${icon(i.ic,i.c)}<div><b>${i.name}</b><span>${i.d}</span><small class="tot"></small></div>${ctl}</div>`).join('')}</div>`).join('');
+$('#cats').innerHTML=CATS.map(c=>`<div class="cat rv"><h3>${c.name}</h3>${c.items.map(i=>`<div class="item${i.house?' house':''}" id="d-${i.k}" data-k="${i.k}">${icon(i)}<div><b>${i.name}</b><span>${i.d}</span><small class="tot"></small></div>${ctl}</div>`).join('')}</div>`).join('');
 
 /* ===== Anzeige ===== */
 function myQ(k){ if(k in pending) return pending[k]; const e=S&&(S.drinks[k]||[]).find(x=>same(x.n,me.name)); return e?e.q:0; }
@@ -678,7 +748,7 @@ $('#gform').addEventListener('submit',async e=>{
   e.preventDefault(); const pw=$('#pw').value, name=norm($('#nm').value), err=$('#gerr'), f=$('#gform');
   const nope=m=>{err.textContent=m; f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake');};
   if(!name) return nope('Bitte gib deinen Namen ein.');
-  playMusic(); $('#gbtn').disabled=true; err.textContent='';
+  if(pref) playMusic(); $('#gbtn').disabled=true; err.textContent='';
   try{
     S=await api({pw,name,action:'state'}); me={pw,name}; store.set('mx-me',me);
     $('#gate').hidden=true; render(); tick(); reveal(); setTimeout(()=>{burst();peek(`¡Hola, ${name}!`)},300);
@@ -686,6 +756,7 @@ $('#gform').addEventListener('submit',async e=>{
   finally{ $('#gbtn').disabled=false }
 });
 $('#rename').addEventListener('click',showGate);
+$('#logout').addEventListener('click',()=>{ me={pw:'',name:''}; store.set('mx-me',me); for(const k in pending) delete pending[k]; render(); showGate(); scrollTo(0,0); });
 
 /* ===== Klicks ===== */
 document.addEventListener('click',e=>{
@@ -770,17 +841,25 @@ async function renderLoop(){
   for(let i=0;i<N;i++) v.setInt16(44+i*2,Math.max(-1,Math.min(1,d[i]))*32767,true);
   return URL.createObjectURL(new Blob([ab],{type:'audio/wav'}));
 }
-const au=new Audio(); au.loop=true; au.volume=.8; let want=false, actx=null, abuf=null, asrc=null;
+const au=new Audio(); au.loop=true; au.volume=.8; let want=false, actx=null, abuf=null, asrc=null, pref=store.get('mx-music')!=='off';
 const isOn=()=>!au.paused||!!asrc;
 function unlock(){ try{ if(!actx) actx=new (window.AudioContext||window.webkitAudioContext)(); if(actx.state!=='running') actx.resume().catch(()=>{}); }catch(e){} }
-function startCtx(){ if(!actx||!abuf||asrc||!want) return; try{ if(actx.state!=='running') actx.resume().catch(()=>{}); const g=actx.createGain(); g.gain.value=.8; asrc=actx.createBufferSource(); asrc.buffer=abuf; asrc.loop=true; asrc.connect(g); g.connect(actx.destination); asrc.start(); }catch(e){ asrc=null } setBtn(); }
-const setBtn=()=>{const on=isOn(); $('#music').classList.toggle('on',on); $('#music').setAttribute('aria-pressed',String(on)); $('#mlabel').textContent=want&&!on?'Lädt…':on?'Musik aus':'Musik';};
+function startCtx(){
+  if(!actx||!abuf||asrc||!want) return;
+  if(actx.state!=='running'){ actx.resume().then(()=>{ if(actx.state==='running') startCtx(); }).catch(()=>{}); return; }
+  try{ const g=actx.createGain(); g.gain.value=.8; asrc=actx.createBufferSource(); asrc.buffer=abuf; asrc.loop=true; asrc.connect(g); g.connect(actx.destination); asrc.start(); }catch(e){ asrc=null }
+  setBtn();
+}
+const setBtn=()=>{const on=isOn(); $('#music').classList.toggle('on',on); $('#music').setAttribute('aria-pressed',String(on)); $('#mlabel').textContent=on?'Musik aus':want&&!abuf?'Lädt…':'Musik an';};
 au.addEventListener('play',setBtn); au.addEventListener('pause',setBtn);
-function tryAu(){ const p=au.play(); if(p&&p.catch) p.catch(()=>startCtx()); }
+function tryAu(){ const p=au.play(); if(p&&p.then) p.then(setBtn).catch(()=>startCtx()); }
 function playMusic(){ want=true; unlock(); if(au.src) tryAu(); setBtn(); }
 function stopMusic(){ want=false; au.pause(); if(asrc){try{asrc.stop()}catch(e){} asrc=null;} setBtn(); }
-$('#music').addEventListener('click',()=>isOn()?stopMusic():playMusic());
-renderLoop().then(url=>{au.src=url; if(want) tryAu(); setBtn();}).catch(()=>{$('#music').hidden=true;});
+$('#music').addEventListener('click',()=>{ if(isOn()){ stopMusic(); pref=false; store.set('mx-music','off'); } else { pref=true; store.set('mx-music','on'); playMusic(); } });
+/* Musik ist standardmäßig an: startet sofort, wenn der Browser es erlaubt, sonst bei der ersten Berührung oder Taste */
+const kick=e=>{ if(pref&&!isOn()&&$('#gate').hidden&&!(e.target.closest&&e.target.closest('#music'))) playMusic(); };
+['pointerdown','keydown','touchend'].forEach(ev=>document.addEventListener(ev,kick,true));
+renderLoop().then(url=>{ au.src=url; if(want||(pref&&$('#gate').hidden)){ want=true; tryAu(); } setBtn(); }).catch(()=>{$('#music').hidden=true;});
 
 /* ===== Start ===== */
 $('#demo').hidden=$('#gdemo').hidden=!!(LIVE||API_URL);
