@@ -5,10 +5,10 @@ Strona działa na GitHub Pages, a dane zapisują się w Arkuszu Google przez Goo
 
 ## Podłączenie Arkusza Google
 
-Arkusz „Fiesta Mexikluskana – Gäste” (zakładki Flaschen, Drinks, Übersicht) jest już utworzony, a jego ID jest wpisane w `apps-script/Code.gs`.
+Arkusz „Fiesta Mexikluskana – Gäste” (zakładki Flaschen, Drinks, Übersicht) jest już utworzony, a skrypt jest do niego przypięty (`@OnlyCurrentDoc` – dostęp tylko do tego jednego arkusza).
 Hasło gości nie jest zapisane w kodzie, tylko jego skrót SHA-256 (`PASSWORD_SHA256`).
 
-1. Wejdź na https://script.google.com i utwórz **Nowy projekt**.
+1. Otwórz arkusz „Fiesta Mexikluskana – Gäste” → **Rozszerzenia → Apps Script**.
 2. Wklej całą zawartość `apps-script/Code.gs` (zastąp domyślny kod) i zapisz.
 3. **Wdróż → Nowe wdrożenie → typ: Aplikacja internetowa**: „Wykonaj jako: Ja”, „Kto ma dostęp: Każdy”. Zatwierdź uprawnienia.
 4. Skopiuj URL aplikacji (kończy się na `/exec`) i wpisz go w `index.html` w linii `const API_URL='';`.

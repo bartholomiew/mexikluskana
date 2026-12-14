@@ -1,12 +1,12 @@
+/** @OnlyCurrentDoc */
 /**
  * FIESTA MEXIKLUSKANA – Backend in Google Apps Script
- * Die Daten landen in der Tabelle, an die dieses Skript gebunden ist
- * (die Blätter "Flaschen" und "Drinks" werden automatisch angelegt).
+ * Gehört in die Tabelle „Fiesta Mexikluskana – Gäste“: dort Erweiterungen → Apps Script öffnen.
+ * Dank @OnlyCurrentDoc darf das Skript nur diese eine Tabelle lesen und schreiben.
  */
 
 // ===== EINSTELLUNGEN =====
 const CONFIG = {
-  SHEET_ID: '1Ru-8bck6lRzmcF6TPXHE-UfuxBvu4xijNQzCsBXGq5I',   // Tabelle „Fiesta Mexikluskana – Gäste“
   // SHA-256 des Gäste-Passworts (das Passwort selbst steht nicht im Code, weil das Repo öffentlich ist)
   PASSWORD_SHA256: '9c2ea50cb8f2a28f89c8f9fe0627aa2d851a5fca7cd569c03a250d63b156268e',
   GOALS: { blanco: 1, gold: 1, cointreau: 1, rum: 1, whisky: 1 },  // Ziel pro Flasche
@@ -91,7 +91,7 @@ function state_() {
 }
 
 function sheet_(name) {
-  const ss = SpreadsheetApp.openById(CONFIG.SHEET_ID);
+  const ss = SpreadsheetApp.getActive();   // nur diese eine Tabelle (@OnlyCurrentDoc)
   let sh = ss.getSheetByName(name);
   if (!sh) {
     sh = ss.insertSheet(name);
