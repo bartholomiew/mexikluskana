@@ -151,7 +151,8 @@ nav button:hover,.chip:hover{background:rgba(255,255,255,.12)}
 .hero{background:var(--teal);color:#fff;position:relative;overflow:hidden;overflow:clip visible;z-index:3}
 .hero .picado{position:absolute;top:0;left:0;right:0}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;align-items:center;padding-top:96px;padding-bottom:40px}
-.ttl{grid-column:1/-1;text-align:center;order:-2}.hero h1{font-size:clamp(30px,7.6vw,104px);margin:.1em 0 0}.hero .hola{margin:0;font-size:clamp(30px,5.6vw,66px);font-weight:400}.hola .fl span{animation-duration:1.8s}
+.ttl{grid-column:1/-1;text-align:center;order:-2}.hero h1{font-size:clamp(26px,5vw,66px);margin:.15em 0 0}.hero .hola{margin:0 0 .15em;line-height:1}.hola .hl{display:block;font-family:Bungee,sans-serif;font-size:clamp(22px,3.4vw,38px);color:#fff;text-shadow:3px 3px 0 var(--plum)}.hola .hn{display:block;font-family:Bungee,Impact,sans-serif;font-size:clamp(42px,9.5vw,128px);line-height:1.02;color:#fff;text-shadow:5px 6px 0 var(--plum),0 0 30px rgba(255,199,44,.55);overflow-wrap:anywhere;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.03)}}.hola .fl span{animation-duration:1.8s}
 .cal{position:relative;display:inline-block;margin:0 0 20px}.cal>button{min-height:44px;border-radius:999px;border:2px solid #fff;background:rgba(0,0,0,.18);color:#fff;font-weight:900;padding:8px 18px}.cal>button:hover{background:rgba(0,0,0,.3)}
 .calm{position:absolute;left:0;top:calc(100% + 6px);background:#fff;color:var(--plum);border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.25);padding:8px;display:grid;min-width:280px;z-index:5}.calm a{color:var(--plum);text-decoration:none;font-weight:700;padding:10px 12px;border-radius:10px}.calm a:hover{background:#fff1c2}
 .lead{font-size:clamp(18px,2.2vw,21px);max-width:34em}
@@ -185,7 +186,7 @@ nav button:hover,.chip:hover{background:rgba(255,255,255,.12)}
   <div class="picado" aria-hidden="true"></div>
   <div class="pinata" aria-hidden="true"><svg viewBox="0 0 200 150"><use href="#burro"/></svg></div>
   <div class="wrap">
-    <div class="ttl"><p class="hola fancy" id="hola"></p><h1 class="fancy"><span class="fl">¡Fiesta</span><br><span class="fl">Mexikluskana!</span></h1></div>
+    <div class="ttl"><p class="hola" id="hola"></p><h1 class="fancy"><span class="fl">¡Fiesta</span><br><span class="fl">Mexikluskana!</span></h1></div>
     <div>
       <p class="lead">Tequila, Musik und jede Menge Limetten. Reserviere die Flasche, die du mitbringst, und sag uns, was du trinken möchtest.</p>
       <div class="count" id="count"></div>
@@ -293,7 +294,7 @@ nav button:hover,.chip:hover{background:rgba(255,255,255,.12)}
   <div class="wrap">
     <div class="bandhead">
       <div><h2>Was bringst du mit?</h2>
-      <p>Von jeder Flasche brauchen wir eine. Ist das Ziel erreicht, darfst du trotzdem noch eine mitbringen.</p></div>
+      <p>Jeder Gast bzw. jede Familie bringt eine Flasche mit. Ist das Ziel einer Flasche erreicht, darfst du sie trotzdem noch nehmen.</p></div>
       <p class="status" id="bstatus"></p>
     </div>
     <div class="bwrap">
@@ -324,6 +325,9 @@ nav button:hover,.chip:hover{background:rgba(255,255,255,.12)}
 .item b{display:block;font-size:18px}
 .item span{display:block;color:var(--muted);font-size:15px;line-height:1.35}
 .tot{display:block;font-size:14px;font-weight:900;color:var(--terra);margin-top:3px}
+.sv{font-size:14px;font-weight:900;color:var(--green);display:inline-flex;align-items:center;gap:6px}.sv:empty{display:none}
+.spin{display:inline-block;width:16px;height:16px;border:3px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite;vertical-align:-3px}
+.btn.lim{background:var(--line);color:var(--muted);box-shadow:none}
 .item.on{background:light-dark(#fff3d1,#3b2140)}
 .item.house{border:3px solid var(--orange);background:light-dark(#fff0e2,#3d1d24);margin:8px -10px}
 .item.house+.item{border-top:0}
@@ -472,12 +476,12 @@ const DEMO={password:'fiesta',goals:{blanco:2,cointreau:1,rum:1,whisky:2},date:'
 const BOTTLES=[
  {k:'blanco',goal:2,name:'Tequila Blanco',shape:'tequila',label:'TEQUILA',sub:'BLANCO · 100% AGAVE',agave:1,liq:'#f4fbff',liq2:'#d5e9f2',lvl:66,cap:'#00857f',tint:'#dff3f1',d:'Klar und frisch. Die Basis für Margarita, Paloma und Shots.'},
  {k:'cointreau',name:'Cointreau',shape:'square',label:'COINTREAU',sub:'ORANGENLIKÖR',liq:'#ffd08a',liq2:'#e88a1f',lvl:74,cap:'#f26b1d',tint:'#ffe3cc',d:'Orangenlikör, der heimliche Star jeder Margarita.'},
- {k:'rum',name:'Weißer Rum',shape:'round',label:'RON',sub:'BLANCO · CARTA BLANCA',liq:'#fbf7ec',liq2:'#e3dccb',lvl:64,cap:'#2f9e44',tint:'#e3f3dc',d:'Für Daiquiri, Mojito und Cuba Libre.'},
+ {k:'rum',name:'Weißer Rum',shape:'round',label:'RUM',sub:'WEISSER RUM · BLANCO',liq:'#fbf7ec',liq2:'#e3dccb',lvl:64,cap:'#2f9e44',tint:'#e3f3dc',d:'Für Daiquiri, Mojito und Cuba Libre.'},
  {k:'whisky',goal:2,name:'Whisky',shape:'whisky',label:'WHISKY',sub:'OLD RESERVE',liq:'#d9822b',liq2:'#7a3b0c',lvl:72,cap:'#2b0b33',tint:'#f9dfc4',d:'Für alle, die es kräftiger mögen, pur oder als Whisky Sour.'}
 ];
 const CATS=[
  {name:'Cocktails',items:[
-  {k:'kluskarita',name:'Margarita Kluskarita',ic:'cocktail',c:'#e8fbb0',c2:'#b5dd4a',d:'Tequila Blanco, Cointreau, Limette und Salzrand.',house:1},
+  {k:'kluskarita',name:'Kluskarita',ic:'cocktail',c:'#e8fbb0',c2:'#b5dd4a',d:'Tequila Blanco, Cointreau, Limette und Salzrand.',house:1},
   {k:'daiquiri',name:'Strawberry Daiquiri',ic:'coupe',c:'#ff7f9e',c2:'#d81b48',d:'Weißer Rum, Erdbeeren, Limette, Crushed Ice.'},
   {k:'paloma',name:'Paloma',ic:'long',c:'#ffd3cb',c2:'#ff8f80',straw:'#e4007c',d:'Tequila Blanco, Grapefruit-Limo, Limette. Mexikos Lieblingsdrink.'},
   {k:'mojito',name:'Mojito',ic:'long',c:'#eefbe0',c2:'#b7e4a0',mint:1,d:'Weißer Rum, Minze, Limette, Rohrzucker, Soda.'},
@@ -491,7 +495,7 @@ const CATS=[
   {k:'dunkel',name:'Dunkles Weißbier',ic:'weizen',c:'#b0662a',c2:'#4a2208',d:'Dunkles Hefeweizen, malzig.'},
   {k:'alkhelles',name:'Alkoholfreies Helles',ic:'mug',c:'#fff0a8',c2:'#e8c049',d:'Helles mit null Promille.'},
   {k:'alkweizen',name:'Alkoholfreies Weizen',ic:'weizen',c:'#ffe2a0',c2:'#e9a93a',d:'Hefeweizen mit null Promille.'},
-  {k:'gluehbier',name:'Glühbier',ic:'mug',c:'#e9a23b',c2:'#9c4a12',steam:1,d:'Polnische Winterspezialität (grzane piwo): heißes Bier mit Honig, Zimt, Nelken und Orange.'}]},
+  {k:'gluehbier',name:'Glühbier',ic:'mug',c:'#f0874a',c2:'#a3301f',steam:1,d:'Polnische Winterspezialität (grzane piwo): heißes Bier mit Himbeersirup und einer Orangenscheibe.'}]},
  {name:'Alkoholfrei',items:[
   {k:'zitrolimo',name:'Hausgemachte Zitronenlimo',ic:'long',c:'#fffbd0',c2:'#f5e27a',straw:'#f26b1d',lemon:1,d:'Frisch gepresste Zitronen, etwas Zucker und Sprudel.'},
   {k:'nojito',name:'Nojito',ic:'long',c:'#f4fff0',c2:'#c9f0b5',mint:1,d:'Minze, Limette, Soda. Mojito ohne Rum.'},
@@ -534,7 +538,7 @@ function demoApi(r){
 }
 const SESSION=12*3600e3; /* nach 12 Stunden ohne Aktivität wird wieder nach dem Passwort gefragt */
 function touch(){ if(me.pw){ me.ts=Date.now(); store.set('mx-me',me); } }
-const BYNAME={}; BOTTLES.forEach(b=>{BYNAME[b.name]=b.k;BYNAME[b.k]=b.k;}); ALL.forEach(i=>{BYNAME[i.name]=i.k;BYNAME[i.k]=i.k;}); BYNAME['alkfrei']='alkhelles'; BYNAME['Margarita']=BYNAME['margarita']=BYNAME['Kluskarita']='kluskarita'; BYNAME['Alkoholfreies Bier']='alkhelles';
+const BYNAME={}; BOTTLES.forEach(b=>{BYNAME[b.name]=b.k;BYNAME[b.k]=b.k;}); ALL.forEach(i=>{BYNAME[i.name]=i.k;BYNAME[i.k]=i.k;}); BYNAME['alkfrei']='alkhelles'; BYNAME['Margarita']=BYNAME['margarita']=BYNAME['Kluskarita']=BYNAME['Margarita Kluskarita']='kluskarita'; BYNAME['Alkoholfreies Bier']='alkhelles';
 const NAME=k=>(BOTTLES.find(b=>b.k===k)||ALL.find(i=>i.k===k)||{name:k}).name;
 function normS(s){ if(!s||!s.bottles) return s; const b={},d={};
   for(const k in s.bottles){ const kk=BYNAME[k]||k, x=s.bottles[k]; b[kk]=b[kk]?{goal:b[kk].goal,names:b[kk].names.concat(x.names)}:{goal:x.goal,names:x.names.slice()}; }
@@ -671,7 +675,7 @@ function icon(i){
     case 'mug': g=`${shadow}<path d="M44 22 h6 a7 7 0 0 1 7 7 v14 a7 7 0 0 1 -7 7 h-6" fill="none" stroke="#2b0b33" stroke-opacity=".8" stroke-width="4"/><path d="M44 22 h6 a7 7 0 0 1 7 7 v14 a7 7 0 0 1 -7 7 h-6" fill="none" stroke="#fff" stroke-width="2" opacity=".6"/>
       <rect x="10" y="16" width="35" height="44" rx="4" fill="url(#w-${k})" ${o}/><rect x="12" y="22" width="31" height="36" rx="2" fill="url(#q-${k})"/>
       <g fill="#fff" opacity=".7"><circle cx="20" cy="40" r="1"/><circle cx="30" cy="48" r="1.2"/><circle cx="34" cy="34" r=".9"/><circle cx="24" cy="30" r=".8"/></g>
-      ${i.steam?`<g stroke="#a8968a" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".9"><path d="M18 14 q-4 -5 0 -9 q4 -4 0 -9"><animateTransform attributeName="transform" type="translate" values="0 2;0 -2;0 2" dur="1.6s" repeatCount="indefinite"/></path><path d="M28 14 q-4 -5 0 -9 q4 -4 0 -9"><animateTransform attributeName="transform" type="translate" values="0 -2;0 2;0 -2" dur="1.6s" repeatCount="indefinite"/></path><path d="M38 14 q-4 -5 0 -9 q4 -4 0 -9"><animateTransform attributeName="transform" type="translate" values="0 1;0 -3;0 1" dur="1.6s" repeatCount="indefinite"/></path></g><rect x="33" y="10" width="4" height="22" rx="2" fill="#8a4b1c" transform="rotate(18 35 20)"/><circle cx="16" cy="24" r="6" fill="#f26b1d" stroke="#2b0b33" stroke-width="1"/><circle cx="16" cy="24" r="4.3" fill="#ffb347"/>`:`<path d="M8 20 Q8 10 16 12 Q20 5 28 9 Q36 5 40 11 Q48 11 46 20 Q42 24 27 23 Q12 24 8 20Z" fill="#fffaf0" stroke="#2b0b33" stroke-opacity=".6" stroke-width="1.2"/>`}
+      ${i.steam?`<g stroke="#a8968a" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".9"><path d="M18 14 q-4 -5 0 -9 q4 -4 0 -9"><animateTransform attributeName="transform" type="translate" values="0 2;0 -2;0 2" dur="1.6s" repeatCount="indefinite"/></path><path d="M28 14 q-4 -5 0 -9 q4 -4 0 -9"><animateTransform attributeName="transform" type="translate" values="0 -2;0 2;0 -2" dur="1.6s" repeatCount="indefinite"/></path><path d="M38 14 q-4 -5 0 -9 q4 -4 0 -9"><animateTransform attributeName="transform" type="translate" values="0 1;0 -3;0 1" dur="1.6s" repeatCount="indefinite"/></path></g><circle cx="16" cy="24" r="6" fill="#f26b1d" stroke="#2b0b33" stroke-width="1"/><circle cx="16" cy="24" r="4.3" fill="#ffb347"/>`:`<path d="M8 20 Q8 10 16 12 Q20 5 28 9 Q36 5 40 11 Q48 11 46 20 Q42 24 27 23 Q12 24 8 20Z" fill="#fffaf0" stroke="#2b0b33" stroke-opacity=".6" stroke-width="1.2"/>`}
       <path d="M15 24 V56 M23 24 V56 M31 24 V56 M39 24 V56" stroke="#fff" stroke-width="1.2" opacity=".35"/>`; break;
     case 'weizen': g=`${shadow}<path d="M20 4 Q14 22 20 36 Q24 46 22 58 Q22 60 24 60 H40 Q42 60 42 58 Q40 46 44 36 Q50 22 44 4Z" fill="url(#w-${k})" ${o}/>
       <path d="M19 16 Q15 26 21 36 Q25 46 23 57 H41 Q39 46 43 36 Q49 26 45 16Z" fill="url(#q-${k})"/>
@@ -685,7 +689,7 @@ function icon(i){
   return `<svg viewBox="0 0 64 64" aria-hidden="true">${defs}${g}</svg>`;
 }
 
-const ctl=`<div class="ctl"><button class="want" data-q="want">Will ich!</button><div class="pick"><span class="lbl">Wie viele?</span><button class="st" data-q="-1" aria-label="Weniger">−</button><output class="qty">1</output><button class="st" data-q="1" aria-label="Mehr">+</button><button class="open" data-q="open" aria-pressed="false">Weiß noch nicht</button><button class="x" data-q="0" aria-label="Entfernen" title="Entfernen">×</button></div></div>`;
+const ctl=`<div class="ctl"><button class="want" data-q="want">Will ich!</button><div class="pick"><span class="lbl">Wie viele?</span><button class="st" data-q="-1" aria-label="Weniger">−</button><output class="qty">1</output><button class="st" data-q="1" aria-label="Mehr">+</button><button class="open" data-q="open" aria-pressed="false">Weiß noch nicht</button><button class="x" data-q="0" aria-label="Entfernen" title="Entfernen">×</button></div><span class="sv" aria-live="polite"></span></div>`;
 $('#cats').innerHTML=CATS.map(c=>`<div class="cat rv"><h3>${c.name}</h3>${c.items.map(i=>`<div class="item${i.house?' house':''}" id="d-${i.k}" data-k="${i.k}">${icon(i)}<div><b>${i.name}</b><span>${i.d}</span><small class="tot"></small></div>${ctl}</div>`).join('')}</div>`).join('');
 
 /* ===== Anzeige ===== */
@@ -704,16 +708,15 @@ function updateItem(k){
 }
 let lastMet=-1;
 function render(){
-  const hw=me.name?`¡Hola, ${me.name}!`.split(' '):[], hk=hw.join(' ');
-  if($('#hola').dataset.k!==hk){ $('#hola').dataset.k=hk; $('#hola').innerHTML=hw.map((w,j)=>`<span class="fl">${[...w].map((ch,i)=>`<span style="--i:${i+j*5};--c:${FC[(i+j*2+3)%FC.length]};--r:${((i*37)%7-3)}deg">${esc(ch)}</span>`).join('')}</span>`).join(' '); }
+  if($('#hola').dataset.k!==me.name){ $('#hola').dataset.k=me.name||''; $('#hola').innerHTML=me.name?`<span class="hl">¡Hola,</span><span class="hn">${esc(me.name)}!</span>`:''; }
   calLinks();
   if(!S) return;
   const p=S.party||{}, d=p.date?new Date(p.date):null;
   $('#when').textContent=[d&&!isNaN(d)?d.toLocaleString('de-DE',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})+' Uhr':'',p.place||''].filter(Boolean).join(' · ');
-  let met=0;
+  let met=0; const hasOne=BOTTLES.some(b=>bot(b.k).names.some(n=>same(n,me.name)));
   $('#bgrid').innerHTML=BOTTLES.map(b=>{
     const x=bot(b.k), mine=x.names.some(n=>same(n,me.name)), ok=x.names.length>=x.goal; if(ok) met++;
-    const btn=mine?`<button class="btn out" data-act="unclaim" data-k="${b.k}">Doch nicht</button>`:`<button class="btn" data-act="claim" data-k="${b.k}">${ok?'Ich bring noch eine':'Ich bring eine mit!'}</button>`;
+    const btn=mine?`<button class="btn out" data-act="unclaim" data-k="${b.k}">Doch nicht</button>`:hasOne?`<button class="btn lim" data-act="limit" data-k="${b.k}">Limit erreicht</button>`:`<button class="btn" data-act="claim" data-k="${b.k}">${ok?'Ich bring noch eine':'Ich bring eine mit!'}</button>`;
     return `<article class="card${mine?' mine':''}${ok?' done':''}" id="b-${b.k}" style="--tint:${b.tint}">
       ${ok?'<span class="badge">¡Ziel erreicht!</span>':''}
       <div class="pic">${bottleSVG(b)}</div><h3>${b.name}</h3><p>${b.d}</p>
@@ -765,7 +768,8 @@ const PHRASES=['¡Ándale, ándale!','¡Viva la fiesta!','¿Otra Kluskarita?','�
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 
 async function act(action,k,btn){
-  if(busy) return; busy=true; if(btn) btn.disabled=true;
+  if(action==='limit'){ toast('Du hast dein Limit erreicht: eine Flasche pro Gast. Erst „Doch nicht“ bei deiner Flasche, dann kannst du wechseln.'); peek('¡Una botella, amigo!'); return; }
+  if(busy) return; busy=true; if(btn){ btn.disabled=true; btn.innerHTML='<i class="spin"></i> Wird gespeichert…'; }
   const before=bot(k).names.length>=bot(k).goal;
   try{
     S=await api({action,item:k}); render();
@@ -776,18 +780,20 @@ async function act(action,k,btn){
       if(BOTTLES.every(b=>bot(b.k).names.length>=bot(b.k).goal)) setTimeout(()=>{burst();burst();peek('¡La bar está llena!')},700);
     } else toast('Flasche freigegeben.');
   }catch(e){
-    toast('Etwas ist schiefgelaufen, bitte nochmal versuchen.');
-    if(String(e&&e.message||e).includes('BAD_PASSWORD')) showGate();
+    const m=String(e&&e.message||e); toast(m.includes('LIMIT')?'Du hast dein Limit erreicht: eine Flasche pro Gast.':'Etwas ist schiefgelaufen, bitte nochmal versuchen.');
+    if(m.includes('BAD_PASSWORD')) showGate();
+    render();
   }finally{busy=false}
 }
+function sv(k,html,ms){ const el=$('#d-'+k+' .sv'); if(!el) return; el.innerHTML=html; clearTimeout(el._t); if(ms) el._t=setTimeout(()=>el.innerHTML='',ms); }
 function setQty(k,v,row){
-  const was=myQ(k); pending[k]=v; render();
+  const was=myQ(k); pending[k]=v; render(); sv(k,'<i class="spin"></i> Wird gespeichert…');
   if(v!==0&&was===0){ burst(row.querySelector('svg')); if(Math.random()<.6) peek(k==='shot'?'¡Arriba, abajo, al centro, pa’ dentro!':rnd(PHRASES)); }
   clearTimeout(timers[k]);
   timers[k]=setTimeout(async()=>{
     const sent=pending[k];
-    try{ const s=await api({action:'drink',item:k,qty:sent}); if(pending[k]===sent) delete pending[k]; S=s; render(); }
-    catch(e){ toast('Bestellung nicht gespeichert, bitte nochmal versuchen.'); delete pending[k]; render(); }
+    try{ const s=await api({action:'drink',item:k,qty:sent}); if(pending[k]===sent){ delete pending[k]; sv(k,'✓ Gespeichert',1800); } S=s; render(); }
+    catch(e){ toast('Bestellung nicht gespeichert, bitte nochmal versuchen.'); delete pending[k]; sv(k,''); render(); }
   },700);
 }
 async function refresh(){ if(busy||!me.pw||Object.keys(pending).length) return; try{S=await api({action:'state'}); render();}catch(e){} }

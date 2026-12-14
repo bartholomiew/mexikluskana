@@ -54,8 +54,10 @@ function api(req) {
   try {
     if (req.action === 'claim') {
       const sh = sheet_('Flaschen');
-      const exists = rows_(sh).some(r => r[2] === item && same_(r[1], name));
-      if (!exists) sh.appendRow([new Date(), name, item]);
+      const mine = rows_(sh).filter(r => same_(r[1], name));
+      if (mine.some(r => r[2] === item)) return state_();
+      if (mine.length >= 1) throw new Error('LIMIT');   // eine Flasche pro Gast bzw. Familie
+      sh.appendRow([new Date(), name, item]);
     } else if (req.action === 'unclaim') {
       removeOne_(sheet_('Flaschen'), name, item);
     } else if (req.action === 'drink') {
