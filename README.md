@@ -15,6 +15,3 @@ Hasło gości nie jest zapisane w kodzie, tylko jego skrót SHA-256 (`PASSWORD_S
 
 Bez `API_URL` strona działa w trybie podglądu (dane tylko w przeglądarce, hasło: `fiesta`).
 
-## Muzyka
-
-`assets/fiesta.mp3` to własna kompozycja w stylu mariachi, złożona z próbek instrumentów z soundfontu FluidR3 GM (licencja MIT, pakiet npm `soundfont-for-samplers`).

@@ -9,7 +9,8 @@
 const CONFIG = {
   // SHA-256 des Gäste-Passworts (das Passwort selbst steht nicht im Code, weil das Repo öffentlich ist)
   PASSWORD_SHA256: '779e6e7db9ae70c23eb9629c7fcda2d2b464c6e6eb300e2bf9ffc6035e65d301',
-  GOALS: { blanco: 1, gold: 1, cointreau: 1, rum: 1, whisky: 1, sirup: 1 },  // Ziel pro Flasche
+  // Ziel pro Flasche (Name genau wie auf der Seite); Flaschen, die hier fehlen, haben das Ziel 1
+  GOALS: { 'Tequila Blanco': 1, 'Tequila Gold': 1, 'Cointreau': 1, 'Weißer Rum': 1, 'Zuckersirup': 1, 'Whisky': 1 },
   PARTY_DATE: '2026-12-19T17:00',       // Datum und Uhrzeit (JJJJ-MM-TTTHH:MM)
   PLACE: ''                             // z. B. 'Bei Familie Kluska, München'
 };
@@ -45,8 +46,8 @@ function api(req) {
   if (!name) throw new Error('NO_NAME');
   if (req.action === 'state') return state_();
 
-  const item = String(req.item || '');
-  if (!/^[a-z]{2,20}$/.test(item)) throw new Error('BAD_ITEM');
+  const item = norm_(req.item).slice(0, 40);
+  if (!item || item.length > 40 || /^[=+\-@]/.test(item)) throw new Error('BAD_ITEM');
 
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
@@ -118,7 +119,7 @@ function removeOne_(sh, name, item) {
   return false;
 }
 
-function norm_(s) { return String(s || '').replace(/\s+/g, ' ').trim().slice(0, 30); }
+function norm_(s) { return String(s || '').replace(/\s+/g, ' ').trim().replace(/^[=+\-@]+/, '').slice(0, 40); }
 function same_(a, b) { return norm_(a).toLowerCase() === norm_(b).toLowerCase(); }
 
 function sha256_(s) {
