@@ -10,7 +10,7 @@ const CONFIG = {
   // SHA-256 des Gäste-Passworts (das Passwort selbst steht nicht im Code, weil das Repo öffentlich ist)
   PASSWORD_SHA256: '779e6e7db9ae70c23eb9629c7fcda2d2b464c6e6eb300e2bf9ffc6035e65d301',
   // Ziel pro Flasche (Name genau wie auf der Seite); Flaschen, die hier fehlen, haben das Ziel 1
-  GOALS: { 'Tequila Blanco': 1, 'Tequila Gold': 1, 'Cointreau': 1, 'Weißer Rum': 1, 'Whisky': 1 },
+  GOALS: { 'Tequila Blanco': 2, 'Cointreau': 1, 'Weißer Rum': 1, 'Whisky': 2 },
   PARTY_DATE: '2026-12-19T17:00',       // Datum und Uhrzeit (JJJJ-MM-TTTHH:MM)
   PLACE: ''                             // z. B. 'Bei Familie Kluska, München'
 };

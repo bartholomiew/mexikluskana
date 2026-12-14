@@ -467,19 +467,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 {
 /* ===== Vorschau-Einstellungen (echte Einstellungen stehen in Code.gs) ===== */
 const FC=['#ffc72c','#f26b1d','#e4007c','#2ec4f1','#7ac143','#ffffff','#ff4f4f','#b388ff'];
-const DEMO={password:'fiesta',goals:{blanco:1,gold:1,cointreau:1,rum:1,whisky:1},date:'2026-12-19T17:00',place:''};
+const DEMO={password:'fiesta',goals:{blanco:2,cointreau:1,rum:1,whisky:2},date:'2026-12-19T17:00',place:''};
 
 const BOTTLES=[
- {k:'blanco',name:'Tequila Blanco',shape:'tequila',label:'TEQUILA',sub:'BLANCO · 100% AGAVE',agave:1,liq:'#f4fbff',liq2:'#d5e9f2',lvl:66,cap:'#00857f',tint:'#dff3f1',d:'Klar und frisch. Die Basis für Margarita, Paloma und Shots.'},
- {k:'gold',name:'Tequila Gold',shape:'tequila',label:'TEQUILA',sub:'GOLD · REPOSADO',agave:1,liq:'#ffd36a',liq2:'#d98d12',lvl:66,cap:'#b8862b',tint:'#fff1c2',d:'Goldgelb und mild. Gehört in die Kluskarita.'},
+ {k:'blanco',goal:2,name:'Tequila Blanco',shape:'tequila',label:'TEQUILA',sub:'BLANCO · 100% AGAVE',agave:1,liq:'#f4fbff',liq2:'#d5e9f2',lvl:66,cap:'#00857f',tint:'#dff3f1',d:'Klar und frisch. Die Basis für Margarita, Paloma und Shots.'},
  {k:'cointreau',name:'Cointreau',shape:'square',label:'COINTREAU',sub:'ORANGENLIKÖR',liq:'#ffd08a',liq2:'#e88a1f',lvl:74,cap:'#f26b1d',tint:'#ffe3cc',d:'Orangenlikör, der heimliche Star jeder Margarita.'},
  {k:'rum',name:'Weißer Rum',shape:'round',label:'RON',sub:'BLANCO · CARTA BLANCA',liq:'#fbf7ec',liq2:'#e3dccb',lvl:64,cap:'#2f9e44',tint:'#e3f3dc',d:'Für Daiquiri, Mojito und Cuba Libre.'},
- {k:'whisky',name:'Whisky',shape:'whisky',label:'WHISKY',sub:'OLD RESERVE',liq:'#d9822b',liq2:'#7a3b0c',lvl:72,cap:'#2b0b33',tint:'#f9dfc4',d:'Für alle, die es kräftiger mögen, pur oder als Whisky Sour.'}
+ {k:'whisky',goal:2,name:'Whisky',shape:'whisky',label:'WHISKY',sub:'OLD RESERVE',liq:'#d9822b',liq2:'#7a3b0c',lvl:72,cap:'#2b0b33',tint:'#f9dfc4',d:'Für alle, die es kräftiger mögen, pur oder als Whisky Sour.'}
 ];
 const CATS=[
  {name:'Cocktails',items:[
-  {k:'kluskarita',name:'Kluskarita',ic:'cocktail',c:'#ffc46b',c2:'#f28a1a',rim:'#d62839',d:'Margarita mit Tequila Gold, Mango und Chili-Salz-Rand.',house:1},
-  {k:'margarita',name:'Margarita',ic:'cocktail',c:'#e8fbb0',c2:'#b5dd4a',d:'Tequila Blanco, Cointreau, Limette, Salzrand.'},
+  {k:'kluskarita',name:'Margarita Kluskarita',ic:'cocktail',c:'#e8fbb0',c2:'#b5dd4a',d:'Tequila Blanco, Cointreau, Limette und Salzrand.',house:1},
   {k:'daiquiri',name:'Strawberry Daiquiri',ic:'coupe',c:'#ff7f9e',c2:'#d81b48',d:'Weißer Rum, Erdbeeren, Limette, Crushed Ice.'},
   {k:'paloma',name:'Paloma',ic:'long',c:'#ffd3cb',c2:'#ff8f80',straw:'#e4007c',d:'Tequila Blanco, Grapefruit-Limo, Limette. Mexikos Lieblingsdrink.'},
   {k:'mojito',name:'Mojito',ic:'long',c:'#eefbe0',c2:'#b7e4a0',mint:1,d:'Weißer Rum, Minze, Limette, Rohrzucker, Soda.'},
@@ -492,9 +490,10 @@ const CATS=[
   {k:'weizen',name:'Weißbier',ic:'weizen',c:'#ffd27a',c2:'#e08a1e',d:'Hefeweizen, naturtrüb.'},
   {k:'dunkel',name:'Dunkles Weißbier',ic:'weizen',c:'#b0662a',c2:'#4a2208',d:'Dunkles Hefeweizen, malzig.'},
   {k:'alkhelles',name:'Alkoholfreies Helles',ic:'mug',c:'#fff0a8',c2:'#e8c049',d:'Helles mit null Promille.'},
-  {k:'alkweizen',name:'Alkoholfreies Weizen',ic:'weizen',c:'#ffe2a0',c2:'#e9a93a',d:'Hefeweizen mit null Promille.'}]},
+  {k:'alkweizen',name:'Alkoholfreies Weizen',ic:'weizen',c:'#ffe2a0',c2:'#e9a93a',d:'Hefeweizen mit null Promille.'},
+  {k:'gluehbier',name:'Glühbier',ic:'mug',c:'#e9a23b',c2:'#9c4a12',steam:1,d:'Polnische Winterspezialität (grzane piwo): heißes Bier mit Honig, Zimt, Nelken und Orange.'}]},
  {name:'Alkoholfrei',items:[
-  {k:'virgin',name:'Virgin Kluskarita',ic:'cocktail',c:'#ffd9a0',c2:'#f5a23a',rim:'#d62839',d:'Mango, Limette, Agavensirup und Chili-Salz-Rand, ohne Tequila.'},
+  {k:'zitrolimo',name:'Hausgemachte Zitronenlimo',ic:'long',c:'#fffbd0',c2:'#f5e27a',straw:'#f26b1d',lemon:1,d:'Frisch gepresste Zitronen, etwas Zucker und Sprudel.'},
   {k:'nojito',name:'Nojito',ic:'long',c:'#f4fff0',c2:'#c9f0b5',mint:1,d:'Minze, Limette, Soda. Mojito ohne Rum.'},
   {k:'jamaica',name:'Agua de Jamaica',ic:'long',c:'#e0457f',c2:'#8a0f3f',d:'Hibiskus-Eistee wie in Mexiko.'},
   {k:'cola',name:'Cola',ic:'long',c:'#6b3a1c',c2:'#1f0d04',straw:'#d62839',d:'Mit Eis und Limette.'},
@@ -509,7 +508,7 @@ const norm=s=>String(s||'').replace(/\s+/g,' ').trim().slice(0,30);
 const same=(a,b)=>norm(a).toLowerCase()===norm(b).toLowerCase();
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
-const bot=k=>(S&&S.bottles&&S.bottles[k])||{goal:1,names:[]};
+const bot=k=>{ const d=BOTTLES.find(b=>b.k===k), x=(S&&S.bottles&&S.bottles[k])||{names:[]}; return {goal:(d&&d.goal)||1,names:x.names}; };
 let me=store.get('mx-me')||{pw:'',name:''};
 let S=null,busy=false;
 const pending={},timers={};
@@ -535,7 +534,7 @@ function demoApi(r){
 }
 const SESSION=12*3600e3; /* nach 12 Stunden ohne Aktivität wird wieder nach dem Passwort gefragt */
 function touch(){ if(me.pw){ me.ts=Date.now(); store.set('mx-me',me); } }
-const BYNAME={}; BOTTLES.forEach(b=>{BYNAME[b.name]=b.k;BYNAME[b.k]=b.k;}); ALL.forEach(i=>{BYNAME[i.name]=i.k;BYNAME[i.k]=i.k;}); BYNAME['alkfrei']='alkhelles'; BYNAME['Alkoholfreies Bier']='alkhelles';
+const BYNAME={}; BOTTLES.forEach(b=>{BYNAME[b.name]=b.k;BYNAME[b.k]=b.k;}); ALL.forEach(i=>{BYNAME[i.name]=i.k;BYNAME[i.k]=i.k;}); BYNAME['alkfrei']='alkhelles'; BYNAME['Margarita']=BYNAME['margarita']=BYNAME['Kluskarita']='kluskarita'; BYNAME['Alkoholfreies Bier']='alkhelles';
 const NAME=k=>(BOTTLES.find(b=>b.k===k)||ALL.find(i=>i.k===k)||{name:k}).name;
 function normS(s){ if(!s||!s.bottles) return s; const b={},d={};
   for(const k in s.bottles){ const kk=BYNAME[k]||k, x=s.bottles[k]; b[kk]=b[kk]?{goal:b[kk].goal,names:b[kk].names.concat(x.names)}:{goal:x.goal,names:x.names.slice()}; }
@@ -658,7 +657,7 @@ function icon(i){
       <g transform="translate(50 15) rotate(20)"><path d="M0 -3 Q8 -4 7 4 Q4 11 0 13 Q-4 11 -7 4 Q-8 -4 0 -3Z" fill="#e8002d" stroke="#7a1020" stroke-width="1"/><path d="M-4 -3 L0 -8 L4 -3Z" fill="#3aa33a"/><g fill="#ffe08a"><circle cx="-2" cy="2" r=".7"/><circle cx="2" cy="5" r=".7"/><circle cx="-1" cy="8" r=".7"/></g></g>`; break;
     case 'long': g=`${shadow}<path d="M17 8 H45 L42 58 Q42 60 40 60 H22 Q20 60 20 58Z" fill="url(#w-${k})" ${o}/>
       <path d="M18.5 18 H43.5 L41.5 57 H20.5Z" fill="url(#q-${k})"/>${ice(22,20,9)}${ice(31,26,9)}${ice(23,33,8)}
-      <path d="M36 2 L30 40" stroke="${i.straw||'#00857f'}" stroke-width="2.6" stroke-linecap="round"/>${limeW(44,11,7)}
+      <path d="M36 2 L30 40" stroke="${i.straw||'#00857f'}" stroke-width="2.6" stroke-linecap="round"/>${i.lemon?limeW(44,11,7).replace('#5aa52c','#f2c200').replace('#2d6b25','#b38f00').replace('#d6f28a','#fff3a6').replace('#9bd060','#f5d64a'):limeW(44,11,7)}
       ${i.mint?`<path d="M24 16 q-6 -6 0 -10 q4 4 0 10Z M28 16 q2 -8 8 -6 q-2 6 -8 6Z" fill="#3aa33a" stroke="#1d5a2a" stroke-width=".8"/>`:''}
       <path d="M20 12 L22.5 54" stroke="#fff" stroke-width="2" opacity=".7" stroke-linecap="round"/>${drops}`; break;
     case 'low': g=`${shadow}<path d="M12 22 H52 L49 58 Q49 60 46 60 H18 Q15 60 15 58Z" fill="url(#w-${k})" ${o}/>
@@ -672,7 +671,7 @@ function icon(i){
     case 'mug': g=`${shadow}<path d="M44 22 h6 a7 7 0 0 1 7 7 v14 a7 7 0 0 1 -7 7 h-6" fill="none" stroke="#2b0b33" stroke-opacity=".8" stroke-width="4"/><path d="M44 22 h6 a7 7 0 0 1 7 7 v14 a7 7 0 0 1 -7 7 h-6" fill="none" stroke="#fff" stroke-width="2" opacity=".6"/>
       <rect x="10" y="16" width="35" height="44" rx="4" fill="url(#w-${k})" ${o}/><rect x="12" y="22" width="31" height="36" rx="2" fill="url(#q-${k})"/>
       <g fill="#fff" opacity=".7"><circle cx="20" cy="40" r="1"/><circle cx="30" cy="48" r="1.2"/><circle cx="34" cy="34" r=".9"/><circle cx="24" cy="30" r=".8"/></g>
-      <path d="M8 20 Q8 10 16 12 Q20 5 28 9 Q36 5 40 11 Q48 11 46 20 Q42 24 27 23 Q12 24 8 20Z" fill="#fffaf0" stroke="#2b0b33" stroke-opacity=".6" stroke-width="1.2"/>
+      ${i.steam?`<g stroke="#a8968a" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".9"><path d="M18 14 q-4 -5 0 -9 q4 -4 0 -9"><animateTransform attributeName="transform" type="translate" values="0 2;0 -2;0 2" dur="1.6s" repeatCount="indefinite"/></path><path d="M28 14 q-4 -5 0 -9 q4 -4 0 -9"><animateTransform attributeName="transform" type="translate" values="0 -2;0 2;0 -2" dur="1.6s" repeatCount="indefinite"/></path><path d="M38 14 q-4 -5 0 -9 q4 -4 0 -9"><animateTransform attributeName="transform" type="translate" values="0 1;0 -3;0 1" dur="1.6s" repeatCount="indefinite"/></path></g><rect x="33" y="10" width="4" height="22" rx="2" fill="#8a4b1c" transform="rotate(18 35 20)"/><circle cx="16" cy="24" r="6" fill="#f26b1d" stroke="#2b0b33" stroke-width="1"/><circle cx="16" cy="24" r="4.3" fill="#ffb347"/>`:`<path d="M8 20 Q8 10 16 12 Q20 5 28 9 Q36 5 40 11 Q48 11 46 20 Q42 24 27 23 Q12 24 8 20Z" fill="#fffaf0" stroke="#2b0b33" stroke-opacity=".6" stroke-width="1.2"/>`}
       <path d="M15 24 V56 M23 24 V56 M31 24 V56 M39 24 V56" stroke="#fff" stroke-width="1.2" opacity=".35"/>`; break;
     case 'weizen': g=`${shadow}<path d="M20 4 Q14 22 20 36 Q24 46 22 58 Q22 60 24 60 H40 Q42 60 42 58 Q40 46 44 36 Q50 22 44 4Z" fill="url(#w-${k})" ${o}/>
       <path d="M19 16 Q15 26 21 36 Q25 46 23 57 H41 Q39 46 43 36 Q49 26 45 16Z" fill="url(#q-${k})"/>
