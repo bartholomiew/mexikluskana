@@ -5,10 +5,12 @@ Strona działa na GitHub Pages, a dane zapisują się w Arkuszu Google przez Goo
 
 ## Podłączenie Arkusza Google
 
-1. Utwórz nowy Arkusz Google → **Rozszerzenia → Apps Script**.
-2. Wklej zawartość `apps-script/Code.gs`. Ustaw hasło, datę i miejsce w `CONFIG`.
-3. **Wdróż → Nowe wdrożenie → Aplikacja internetowa**: wykonuj jako „Ja”, dostęp „Każdy”.
+Arkusz „Fiesta Mexikluskana – Gäste” (zakładki Flaschen, Drinks, Übersicht) jest już utworzony, a jego ID jest wpisane w `apps-script/Code.gs`.
+Hasło gości nie jest zapisane w kodzie, tylko jego skrót SHA-256 (`PASSWORD_SHA256`).
+
+1. Wejdź na https://script.google.com i utwórz **Nowy projekt**.
+2. Wklej całą zawartość `apps-script/Code.gs` (zastąp domyślny kod) i zapisz.
+3. **Wdróż → Nowe wdrożenie → typ: Aplikacja internetowa**: „Wykonaj jako: Ja”, „Kto ma dostęp: Każdy”. Zatwierdź uprawnienia.
 4. Skopiuj URL aplikacji (kończy się na `/exec`) i wpisz go w `index.html` w linii `const API_URL='';`.
-5. Zrób commit – po chwili strona na GitHub Pages zapisuje dane do arkusza.
 
 Bez `API_URL` strona działa w trybie podglądu (dane tylko w przeglądarce, hasło: `fiesta`).

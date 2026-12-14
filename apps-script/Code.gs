@@ -6,7 +6,9 @@
 
 // ===== EINSTELLUNGEN =====
 const CONFIG = {
-  PASSWORD: 'mexikluskana',             // Passwort für die Gäste
+  SHEET_ID: '1Ru-8bck6lRzmcF6TPXHE-UfuxBvu4xijNQzCsBXGq5I',   // Tabelle „Fiesta Mexikluskana – Gäste“
+  // SHA-256 des Gäste-Passworts (das Passwort selbst steht nicht im Code, weil das Repo öffentlich ist)
+  PASSWORD_SHA256: '9c2ea50cb8f2a28f89c8f9fe0627aa2d851a5fca7cd569c03a250d63b156268e',
   GOALS: { blanco: 1, gold: 1, cointreau: 1, rum: 1, whisky: 1 },  // Ziel pro Flasche
   PARTY_DATE: '2026-12-19T17:00',       // Datum und Uhrzeit (JJJJ-MM-TTTHH:MM)
   PLACE: ''                             // z. B. 'Bei Familie Kluska, München'
@@ -38,7 +40,7 @@ function doPost(e) {
 // Ein Einstieg für alle Aktionen der Seite
 function api(req) {
   req = req || {};
-  if (String(req.pw) !== CONFIG.PASSWORD) throw new Error('BAD_PASSWORD');
+  if (sha256_(String(req.pw || '')) !== CONFIG.PASSWORD_SHA256) throw new Error('BAD_PASSWORD');
   const name = norm_(req.name);
   if (!name) throw new Error('NO_NAME');
   if (req.action === 'state') return state_();
@@ -89,7 +91,7 @@ function state_() {
 }
 
 function sheet_(name) {
-  const ss = SpreadsheetApp.getActive();
+  const ss = SpreadsheetApp.openById(CONFIG.SHEET_ID);
   let sh = ss.getSheetByName(name);
   if (!sh) {
     sh = ss.insertSheet(name);
@@ -116,3 +118,13 @@ function removeOne_(sh, name, item) {
 
 function norm_(s) { return String(s || '').replace(/\s+/g, ' ').trim().slice(0, 30); }
 function same_(a, b) { return norm_(a).toLowerCase() === norm_(b).toLowerCase(); }
+
+function sha256_(s) {
+  return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, s, Utilities.Charset.UTF_8)
+    .map(b => ('0' + (b & 0xff).toString(16)).slice(-2)).join('');
+}
+
+// Zum Testen im Editor: gibt den aktuellen Stand aus
+function test() {
+  Logger.log(JSON.stringify(state_()));
+}
