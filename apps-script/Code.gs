@@ -57,6 +57,8 @@ function api(req) {
       const mine = rows_(sh).filter(r => same_(r[1], name));
       if (mine.some(r => r[2] === item)) return state_();
       if (mine.length >= 1) throw new Error('LIMIT');   // eine Flasche pro Gast bzw. Familie
+      const goal = CONFIG.GOALS[item] || 1;
+      if (rows_(sh).filter(r => r[2] === item).length >= goal) throw new Error('FULL');   // Flasche schon komplett
       sh.appendRow([new Date(), name, item]);
     } else if (req.action === 'unclaim') {
       removeOne_(sheet_('Flaschen'), name, item);

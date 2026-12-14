@@ -294,7 +294,7 @@ nav button:hover,.chip:hover{background:rgba(255,255,255,.12)}
   <div class="wrap">
     <div class="bandhead">
       <div><h2>Was bringst du mit?</h2>
-      <p>Jeder Gast bzw. jede Familie bringt eine Flasche mit. Ist das Ziel einer Flasche erreicht, darfst du sie trotzdem noch nehmen.</p></div>
+      <p>Jeder Gast bzw. jede Familie bringt eine Flasche mit. Ist eine Flasche schon komplett, such dir bitte eine andere aus.</p></div>
       <p class="status" id="bstatus"></p>
     </div>
     <div class="bwrap">
@@ -716,7 +716,7 @@ function render(){
   let met=0; const hasOne=BOTTLES.some(b=>bot(b.k).names.some(n=>same(n,me.name)));
   $('#bgrid').innerHTML=BOTTLES.map(b=>{
     const x=bot(b.k), mine=x.names.some(n=>same(n,me.name)), ok=x.names.length>=x.goal; if(ok) met++;
-    const btn=mine?`<button class="btn out" data-act="unclaim" data-k="${b.k}">Doch nicht</button>`:hasOne?`<button class="btn lim" data-act="limit" data-k="${b.k}">Limit erreicht</button>`:`<button class="btn" data-act="claim" data-k="${b.k}">${ok?'Ich bring noch eine':'Ich bring eine mit!'}</button>`;
+    const btn=mine?`<button class="btn out" data-act="unclaim" data-k="${b.k}">Doch nicht</button>`:ok?`<button class="btn lim" data-act="full" data-k="${b.k}">Schon komplett</button>`:hasOne?`<button class="btn lim" data-act="limit" data-k="${b.k}">Limit erreicht</button>`:`<button class="btn" data-act="claim" data-k="${b.k}">Ich bring eine mit!</button>`;
     return `<article class="card${mine?' mine':''}${ok?' done':''}" id="b-${b.k}" style="--tint:${b.tint}">
       ${ok?'<span class="badge">¡Ziel erreicht!</span>':''}
       <div class="pic">${bottleSVG(b)}</div><h3>${b.name}</h3><p>${b.d}</p>
@@ -768,6 +768,7 @@ const PHRASES=['¡Ándale, ándale!','¡Viva la fiesta!','¿Otra Kluskarita?','�
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 
 async function act(action,k,btn){
+  if(action==='full'){ toast('Diese Flasche ist schon komplett. Such dir bitte eine andere aus.'); peek('¡Ya tenemos!'); return; }
   if(action==='limit'){ toast('Du hast dein Limit erreicht: eine Flasche pro Gast. Erst „Doch nicht“ bei deiner Flasche, dann kannst du wechseln.'); peek('¡Una botella, amigo!'); return; }
   if(busy) return; busy=true; if(btn){ btn.disabled=true; btn.innerHTML='<i class="spin"></i> Wird gespeichert…'; }
   const before=bot(k).names.length>=bot(k).goal;
@@ -780,7 +781,7 @@ async function act(action,k,btn){
       if(BOTTLES.every(b=>bot(b.k).names.length>=bot(b.k).goal)) setTimeout(()=>{burst();burst();peek('¡La bar está llena!')},700);
     } else toast('Flasche freigegeben.');
   }catch(e){
-    const m=String(e&&e.message||e); toast(m.includes('LIMIT')?'Du hast dein Limit erreicht: eine Flasche pro Gast.':'Etwas ist schiefgelaufen, bitte nochmal versuchen.');
+    const m=String(e&&e.message||e); toast(m.includes('LIMIT')?'Du hast dein Limit erreicht: eine Flasche pro Gast.':m.includes('FULL')?'Ups, jemand war schneller. Diese Flasche ist schon komplett.':'Etwas ist schiefgelaufen, bitte nochmal versuchen.');
     if(m.includes('BAD_PASSWORD')) showGate();
     render();
   }finally{busy=false}
