@@ -430,6 +430,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 .gate label{font-weight:700;display:grid;gap:6px}
 .gate input{min-height:50px;border-radius:14px;border:3px solid transparent;padding:10px 14px;font-size:17px;background:#fff;color:var(--plum)}
 .gate input:focus{border-color:var(--sun);outline:none}
+.hint2{font-size:13px;font-weight:400;opacity:.8;margin-top:-2px}
 .err{color:var(--sun);font-weight:900;min-height:1.5em;margin:0}
 .shake{animation:shake .4s}
 @keyframes shake{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
@@ -447,8 +448,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
     <div class="hfig"><div class="fig" id="fig-hola"></div><button class="music gm" aria-pressed="false"><span class="eq"><i></i><i></i><i></i></span><span class="ml">Musik an</span></button></div>
     <form id="gform" novalidate>
       <h1 class="fancy" style="text-align:center"><span class="fl">¡Fiesta</span><br><span class="fl">Mexikluskana!</span></h1>
+      <label><span>Dein Vor-, Nach-, Spitz- oder Familienname</span><input id="nm" type="text" maxlength="30" autocomplete="name" required aria-describedby="nmhint"><small id="nmhint" class="hint2">Wird zum Speichern deiner Antworten verwendet.</small></label>
       <label><span>Passwort</span><input id="pw" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>
-      <label><span>Dein (Familien)Name</span><input id="nm" type="text" maxlength="30" autocomplete="family-name" required></label>
       <p class="err" id="gerr" role="alert"></p>
       <button class="btn" id="gbtn">¡Vamos!</button>
       <p class="demo" id="gdemo" hidden>Vorschau: Passwort ist fiesta</p>
@@ -809,15 +810,15 @@ $('#gform').addEventListener('submit',async e=>{
   e.preventDefault(); const pw=$('#pw').value.trim().toLowerCase(), name=norm($('#nm').value), err=$('#gerr'), f=$('#gform');
   const nope=m=>{err.textContent=m; f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake');};
   if(!name) return nope('Bitte gib deinen Namen ein.');
-  $('#gbtn').disabled=true; err.textContent='';
+  $('#gbtn').disabled=true; $('#gbtn').innerHTML='<i class="spin"></i> Bitte warten…'; err.textContent='';
   try{
     S=normS(await api0({pw,name,action:'state'})); me={pw,name,ts:Date.now()}; store.set('mx-me',me);
     enter();
   }catch(x){ stopMusic(); nope(String(x&&x.message||x).includes('BAD_PASSWORD')?'Falsches Passwort, amigo.':'Etwas ist schiefgelaufen, bitte nochmal versuchen.'); }
-  finally{ $('#gbtn').disabled=false }
+  finally{ $('#gbtn').disabled=false; $('#gbtn').textContent='¡Vamos!'; }
 });
 $('#rename').addEventListener('click',showGate);
-$('#wbyes').addEventListener('click',async()=>{ const b=$('#wbyes'); b.disabled=true; b.textContent='Einen Moment…'; $('#wberr').textContent='';
+$('#wbyes').addEventListener('click',async()=>{ const b=$('#wbyes'); b.disabled=true; b.innerHTML='<i class="spin"></i> Bitte warten…'; $('#wberr').textContent='';
   try{ S=await api({action:'state'}); enter(); }
   catch(x){ me.pw=''; store.set('mx-me',me); showGate(); $('#gerr').textContent=String(x&&x.message||x).includes('BAD_PASSWORD')?'Das Passwort hat sich geändert. Bitte neu anmelden.':'Bitte neu anmelden.'; }
   finally{ b.disabled=false; b.textContent='Ja, das bin ich!'; } });
