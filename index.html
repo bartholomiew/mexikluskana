@@ -329,6 +329,8 @@ nav button:hover,.chip:hover{background:rgba(255,255,255,.12)}
 .spin{display:inline-block;width:16px;height:16px;border:3px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite;vertical-align:-3px}
 .btn.lim{background:var(--line);color:var(--muted);box-shadow:none}
 .item.on{background:light-dark(#fff3d1,#3b2140)}
+.offcat{grid-column:1/-1;opacity:.75}.offcat h3{color:var(--muted)}.offnote{margin:0 0 6px;color:var(--muted);font-size:15px}
+.item.off{grid-template-columns:60px minmax(0,1fr);filter:grayscale(1);opacity:.6}.item.off>svg{animation:none}
 .item.house{border:3px solid var(--orange);background:light-dark(#fff0e2,#3d1d24);margin:8px -10px}
 .item.house+.item{border-top:0}
 .house b::after{content:"Drink des Hauses";display:inline-block;margin-left:8px;background:var(--orange);color:#fff;font-size:12px;font-weight:900;padding:2px 9px;border-radius:999px;vertical-align:3px}
@@ -694,7 +696,11 @@ function icon(i){
 }
 
 const ctl=`<div class="ctl"><button class="want" data-q="want">Will ich!</button><div class="pick"><span class="lbl">Wie viele?</span><button class="st" data-q="-1" aria-label="Weniger">−</button><output class="qty">1</output><button class="st" data-q="1" aria-label="Mehr">+</button><button class="open" data-q="open" aria-pressed="false">Weiß noch nicht</button><button class="x" data-q="0" aria-label="Entfernen" title="Entfernen">×</button></div><span class="sv" aria-live="polite"></span></div>`;
-$('#cats').innerHTML=CATS.map(c=>`<div class="cat rv"><h3>${c.name}</h3>${c.items.map(i=>`<div class="item${i.house?' house':''}" id="d-${i.k}" data-k="${i.k}">${icon(i)}<div><b>${i.name}</b><span>${i.d}</span><small class="tot"></small></div>${ctl}</div>`).join('')}</div>`).join('');
+/* Drinks, die niemand vorbestellt hat: unten in einem eigenen, ausgegrauten Block, nicht mehr bestellbar */
+const OFF=['daiquiri','paloma','cubalibre','pinacolada','mexikaner','virgincolada','jamaica','pinata','alkweizen','alkhelles','dunkel','weizen'];
+const SHOWN=CATS.map(c=>({name:c.name,items:c.items.filter(i=>!OFF.includes(i.k))})).filter(c=>c.items.length);
+$('#cats').innerHTML=SHOWN.map(c=>`<div class="cat rv"><h3>${c.name}</h3>${c.items.map(i=>`<div class="item${i.house?' house':''}" id="d-${i.k}" data-k="${i.k}">${icon(i)}<div><b>${i.name}</b><span>${i.d}</span><small class="tot"></small></div>${ctl}</div>`).join('')}</div>`).join('')
+ +`<div class="cat rv offcat"><h3>Nicht mehr bestellbar</h3><p class="offnote">Diese Drinks hat bisher niemand gewählt, deshalb gibt es sie dieses Mal nicht.</p>${ALL.filter(i=>OFF.includes(i.k)).map(i=>`<div class="item off">${icon(i)}<div><b>${i.name}</b><span>${i.d}</span></div></div>`).join('')}</div>`;
 
 /* ===== Anzeige ===== */
 function myQ(k){ if(k in pending) return pending[k]; const e=S&&(S.drinks[k]||[]).find(x=>same(x.n,me.name)); return e?e.q:0; }
